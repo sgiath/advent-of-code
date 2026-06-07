@@ -28,8 +28,8 @@ defmodule AdventOfCode.MixProject do
       {:nimble_parsec, "~> 1.4"},
 
       # fast math
-      {:nx, "~> 0.10"},
-      {:exla, "~> 0.10"},
+      {:nx, "~> 0.12"},
+      {:exla, "~> 0.12"},
 
       # download inputs
       {:req, "~> 0.5"},

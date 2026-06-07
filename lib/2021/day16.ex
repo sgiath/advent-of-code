@@ -143,7 +143,7 @@ defmodule AdventOfCode.Year2021.Day16 do
 
   def parse_number(<<0::1, bits::4, rest::bitstring>>, {acc, size}) do
     size = size + 4
-    <<number::integer-size(size)>> = <<acc::bitstring, bits::4>>
+    <<number::integer-size(^size)>> = <<acc::bitstring, bits::4>>
     {number, rest}
   end
 
