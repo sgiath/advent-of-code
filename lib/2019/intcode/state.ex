@@ -40,7 +40,9 @@ defmodule AdventOfCode.Year2019.Intcode.State do
 
   @spec reset(t()) :: t()
   def reset(%State{} = state) do
-    %State{state | opcode: nil, arg1: nil, arg2: nil, arg3: nil}
+    state = clear_args(state)
+
+    %State{state | opcode: nil}
   end
 
   @doc """
@@ -58,6 +60,8 @@ defmodule AdventOfCode.Year2019.Intcode.State do
     case instruction_arity(opcode) do
       0 ->
         # halt - no arguments
+        state = clear_args(state)
+
         %State{state | opcode: opcode, instruction_pointer: ip + 1}
 
       1 ->
@@ -124,6 +128,21 @@ defmodule AdventOfCode.Year2019.Intcode.State do
   defp instruction_arity(:multiply), do: 3
   defp instruction_arity(:less_then), do: 3
   defp instruction_arity(:equals), do: 3
+
+  defp clear_args(%State{} = state) do
+    %State{
+      state
+      | arg1: nil,
+        arg1_value: nil,
+        arg1_mode: nil,
+        arg2: nil,
+        arg2_value: nil,
+        arg2_mode: nil,
+        arg3: nil,
+        arg3_value: nil,
+        arg3_mode: nil
+    }
+  end
 
   # Fetch a single argument, returning both address and value
   defp fetch_arg(memory, addr, :position, _rb) do

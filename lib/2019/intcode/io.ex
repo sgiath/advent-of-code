@@ -4,10 +4,19 @@ defmodule AdventOfCode.Year2019.Intcode.IO do
   @spec get_input(pid()) :: integer()
   def get_input(io_service) do
     send(io_service, :input)
+    receive_input()
+  end
 
+  defp receive_input do
     receive do
-      {:output, val} -> val
-      val -> val
+      {:output, val} when is_integer(val) ->
+        val
+
+      val when is_integer(val) ->
+        val
+
+      :halt ->
+        receive_input()
     end
   end
 

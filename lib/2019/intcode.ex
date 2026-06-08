@@ -155,9 +155,9 @@ defmodule AdventOfCode.Year2019.Intcode do
 
     %State{
       state
-      | memory: Memory.set_value(memory, arg1, input),
-        opcode: nil
+      | memory: Memory.set_value(memory, arg1, input)
     }
+    |> State.reset()
     |> run_callback()
   end
 
@@ -165,7 +165,7 @@ defmodule AdventOfCode.Year2019.Intcode do
          %State{opcode: :output, arg1_value: value, io_service: {:callback, _, output_fn}} = state
        ) do
     output_fn.(value)
-    %State{state | opcode: nil} |> run_callback()
+    state |> State.reset() |> run_callback()
   end
 
   defp run_callback(%State{opcode: :adjust_rb} = state) do
@@ -222,9 +222,9 @@ defmodule AdventOfCode.Year2019.Intcode do
     %State{
       state
       | memory: Memory.set_value(memory, arg1, input),
-        io_service: {:functional, rest, outputs},
-        opcode: nil
+        io_service: {:functional, rest, outputs}
     }
+    |> State.reset()
     |> run_functional()
   end
 
@@ -232,7 +232,8 @@ defmodule AdventOfCode.Year2019.Intcode do
          %State{opcode: :output, arg1_value: value, io_service: {:functional, inputs, outputs}} =
            state
        ) do
-    %State{state | io_service: {:functional, inputs, [value | outputs]}, opcode: nil}
+    %State{state | io_service: {:functional, inputs, [value | outputs]}}
+    |> State.reset()
     |> run_functional()
   end
 
@@ -347,6 +348,10 @@ defmodule AdventOfCode.Year2019.Intcode do
     state
     |> State.fetch_instruction()
     |> execute()
+  end
+
+  defp cycle(%State{opcode: :halt} = state) do
+    state
   end
 
   # Execute the current instruction and continue the cycle
