@@ -2,26 +2,38 @@ defmodule AdventOfCode.Year2019.Intcode.Memory do
   @moduledoc false
 
   @type memory() :: :array.array(integer())
+  @type fetch_result :: {:ok, integer()} | {:error, {:invalid_address, integer()}}
+  @type store_result :: {:ok, memory()} | {:error, {:invalid_address, integer()}}
 
-  @doc """
-  Get value from memory on position
-  """
-  @spec get_value(memory(), integer()) :: integer()
-  def get_value(memory, position) do
-    position
-    |> :array.get(memory)
-    |> normalize()
+  @spec new([integer()]) :: memory()
+  def new(values), do: :array.from_list(values)
+
+  @spec fetch(memory(), integer()) :: fetch_result()
+  def fetch(_memory, address) when address < 0 do
+    {:error, {:invalid_address, address}}
   end
 
-  @doc """
-  Set value in memory on position
-  """
-  @spec set_value(memory(), integer(), integer()) :: memory()
-  def set_value(memory, position, value) do
-    position
-    |> :array.set(value, memory)
+  def fetch(memory, address) do
+    {:ok, normalize(:array.get(address, memory))}
+  end
+
+  @spec fetch!(memory(), integer()) :: integer()
+  def fetch!(memory, address) do
+    case fetch(memory, address) do
+      {:ok, value} -> value
+      {:error, reason} -> raise ArgumentError, "invalid Intcode memory fetch: #{inspect(reason)}"
+    end
+  end
+
+  @spec store(memory(), integer(), integer()) :: store_result()
+  def store(_memory, address, _value) when address < 0 do
+    {:error, {:invalid_address, address}}
+  end
+
+  def store(memory, address, value) do
+    {:ok, :array.set(address, value, memory)}
   end
 
   defp normalize(:undefined), do: 0
-  defp normalize(val), do: val
+  defp normalize(value), do: value
 end

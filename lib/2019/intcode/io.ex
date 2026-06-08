@@ -1,32 +1,18 @@
 defmodule AdventOfCode.Year2019.Intcode.IO do
   @moduledoc false
 
-  @spec get_input(pid()) :: integer()
-  def get_input(io_service) do
-    send(io_service, :input)
-    receive_input()
-  end
+  @spec input_request(pid()) :: {:intcode_input_request, pid()}
+  def input_request(machine_pid), do: {:intcode_input_request, machine_pid}
 
-  defp receive_input do
-    receive do
-      {:output, val} when is_integer(val) ->
-        val
+  @spec input(integer()) :: {:intcode_input, integer()}
+  def input(value), do: {:intcode_input, value}
 
-      val when is_integer(val) ->
-        val
+  @spec output(pid(), integer()) :: {:intcode_output, pid(), integer()}
+  def output(machine_pid, value), do: {:intcode_output, machine_pid, value}
 
-      :halt ->
-        receive_input()
-    end
-  end
+  @spec halt(pid()) :: {:intcode_halt, pid()}
+  def halt(machine_pid), do: {:intcode_halt, machine_pid}
 
-  @spec set_output(pid(), integer(), nil | pid()) :: integer()
-  def set_output(io_service, value, nil) do
-    send(io_service, {:output, value})
-  end
-
-  def set_output(io_service, value, secondary) do
-    send(io_service, {:output, value})
-    send(secondary, {:output, value})
-  end
+  @spec error(pid(), term()) :: {:intcode_error, pid(), term()}
+  def error(machine_pid, reason), do: {:intcode_error, machine_pid, reason}
 end

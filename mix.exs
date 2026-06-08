@@ -23,6 +23,7 @@ defmodule AdventOfCode.MixProject do
       # used in solutions
       {:flow, "~> 1.2"},
       {:typed_struct, "~> 0.3"},
+      {:telemetry, "~> 1.4"},
       {:libgraph, "~> 0.16"},
       {:statistics, "~> 0.6"},
       {:nimble_parsec, "~> 1.4"},

@@ -55,41 +55,83 @@ defmodule AdventOfCode.Year2019.Day07 do
 
   # Part 2: Feedback loop requires process-based I/O for concurrent execution
   defp run_feedback_loop(memory, [p1, p2, p3, p4, p5]) do
-    pid5 = Intcode.start_link(memory, self(), self())
-    pid4 = Intcode.start_link(memory, self(), pid5)
-    pid3 = Intcode.start_link(memory, self(), pid4)
-    pid2 = Intcode.start_link(memory, self(), pid3)
-    pid1 = Intcode.start_link(memory, self(), pid2)
+    pids =
+      Enum.map(1..5, fn _ ->
+        Intcode.start_link(memory, self(), self())
+      end)
 
-    Intcode.add_output(pid5, pid1)
+    phases = [p1, p2, p3, p4, p5]
+    queues = pids |> Enum.zip(Enum.map(phases, &[&1])) |> Map.new()
+    queues = Map.update!(queues, hd(pids), &(&1 ++ [0]))
+    next = pids |> Enum.zip(tl(pids) ++ [hd(pids)]) |> Map.new()
 
-    Intcode.run_program_async(pid1)
-    Intcode.run_program_async(pid2)
-    Intcode.run_program_async(pid3)
-    Intcode.run_program_async(pid4)
-    Intcode.run_program_async(pid5)
+    Enum.each(pids, &Intcode.run_program_async/1)
 
-    send(pid1, p1)
-    send(pid2, p2)
-    send(pid3, p3)
-    send(pid4, p4)
-    send(pid5, p5)
-    send(pid1, 0)
-
-    List.first(get_outputs())
+    route_feedback(%{
+      pids: pids,
+      next: next,
+      queues: queues,
+      waiting: MapSet.new(),
+      halted: MapSet.new(),
+      last_output: nil,
+      final_pid: List.last(pids)
+    })
   end
 
-  defp get_outputs(output \\ []) do
-    receive do
-      {:output, val} ->
-        get_outputs([val | output])
+  defp route_feedback(state) do
+    if MapSet.size(state.halted) == length(state.pids) do
+      state.last_output
+    else
+      receive_feedback(state)
+    end
+  end
 
-      :halt ->
-        if output == [] do
-          get_outputs([])
-        else
-          output
-        end
+  defp receive_feedback(state) do
+    receive do
+      {:intcode_input_request, pid} ->
+        pid
+        |> deliver_or_wait(state)
+        |> route_feedback()
+
+      {:intcode_output, from, value} ->
+        from
+        |> route_output(value, state)
+        |> route_feedback()
+
+      {:intcode_halt, pid} ->
+        %{state | halted: MapSet.put(state.halted, pid)}
+        |> route_feedback()
+
+      {:intcode_error, pid, reason} ->
+        raise "Intcode amplifier #{inspect(pid)} failed: #{inspect(reason)}"
+    end
+  end
+
+  defp deliver_or_wait(pid, state) do
+    case Map.fetch!(state.queues, pid) do
+      [value | rest] ->
+        Intcode.send_input(pid, value)
+
+        %{
+          state
+          | queues: Map.put(state.queues, pid, rest),
+            waiting: MapSet.delete(state.waiting, pid)
+        }
+
+      [] ->
+        %{state | waiting: MapSet.put(state.waiting, pid)}
+    end
+  end
+
+  defp route_output(from, value, state) do
+    to = Map.fetch!(state.next, from)
+    state = if from == state.final_pid, do: %{state | last_output: value}, else: state
+
+    if MapSet.member?(state.waiting, to) do
+      Intcode.send_input(to, value)
+      %{state | waiting: MapSet.delete(state.waiting, to)}
+    else
+      %{state | queues: Map.update!(state.queues, to, &(&1 ++ [value]))}
     end
   end
 end
