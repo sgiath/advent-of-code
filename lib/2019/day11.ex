@@ -24,10 +24,6 @@ defmodule AdventOfCode.Year2019.Day11 do
     """
   end
 
-  def parse(input) do
-    Parser.intcode(input)
-  end
-
   # =============================================================================================
   # Part 1
   # =============================================================================================
@@ -35,7 +31,7 @@ defmodule AdventOfCode.Year2019.Day11 do
   @impl AdventOfCode
   def part1(input) do
     input
-    |> parse()
+    |> Parser.intcode()
     |> run_robot(@black)
     |> count_painted()
   end
@@ -51,7 +47,7 @@ defmodule AdventOfCode.Year2019.Day11 do
   @impl AdventOfCode
   def part2(input) do
     input
-    |> parse()
+    |> Parser.intcode()
     |> run_robot(@white)
     |> render_registration()
   end
