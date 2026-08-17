@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sgiath/advent-of-code/master/priv/header.svg" alt="10-knot rope simulation from 2022 day 9: the real head path and tail trail computed from my puzzle input by priv/graphics.exs"/>
+</p>
+
 # Advent of Code
 
 These are my Elixir solutions for Advent of Code.

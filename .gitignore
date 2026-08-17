@@ -23,8 +23,7 @@ erl_crash.dump
 /.env
 
 # puzzle inputs should not be redistributed
-/priv/
-!/priv/template*
+/priv/**/*.in
 
 # Devenv
 .devenv*
