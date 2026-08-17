@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year<%= year %>.Day<%= day %>.Test do
 
   alias AdventOfCode.Year<%= year %>.Day<%= day %>
 
-  doctest AdventOfCode.Year<%= year %>.Day<%= day %>
+  doctest Day<%= day %>
 
   test "part 1" do
     assert Day<%= day %>.part1(Day<%= day %>.test_input()) == 0

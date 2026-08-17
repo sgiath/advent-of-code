@@ -82,7 +82,7 @@ defmodule AdventOfCode.Year2021.Day08 do
   def compute_mapping(signal) do
     signal
     |> Enum.reduce(%{}, &find_digits/2)
-    |> Enum.into(%{}, fn {key, val} -> {val, Integer.to_string(key)} end)
+    |> Map.new(fn {key, val} -> {val, Integer.to_string(key)} end)
   end
 
   @doc """
@@ -104,7 +104,7 @@ defmodule AdventOfCode.Year2021.Day08 do
         Map.put(acc, 2, data)
 
       # five contains 3 segments from four
-      :otherwise ->
+      true ->
         Map.put(acc, 5, data)
     end
   end
@@ -120,7 +120,7 @@ defmodule AdventOfCode.Year2021.Day08 do
         Map.put(acc, 0, data)
 
       # six is the only 6 segment number left
-      :otherwise ->
+      true ->
         Map.put(acc, 6, data)
     end
   end

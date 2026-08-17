@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2019.Day11.Test do
 
   alias AdventOfCode.Year2019.Day11
 
-  doctest AdventOfCode.Year2019.Day11
+  doctest Day11
 
   test "part 1" do
     assert Day11.part1(Day11.test_input()) == 6
@@ -12,15 +12,14 @@ defmodule AdventOfCode.Year2019.Day11.Test do
 
   test "part 2" do
     expected =
-      """
+      String.trim_trailing("""
       #  #   ##  ##  #      ## #### #### #  #
       #  #    # #  # #       #    # #    #  #
       ####    # #  # #       #   #  ###  ####
       #  #    # #### #       #  #   #    #  #
       #  # #  # #  # #    #  # #    #    #  #
       #  #  ##  #  # ####  ##  #### #    #  #
-      """
-      |> String.trim_trailing()
+      """)
 
     assert Day11.part2(Day11.input()) == expected
   end

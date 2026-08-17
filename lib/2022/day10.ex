@@ -200,7 +200,7 @@ defmodule AdventOfCode.Year2022.Day10 do
     |> parse()
     |> execute_program()
     |> Enum.chunk_every(40, 40, :discard)
-    |> Enum.map(fn row ->
+    |> Enum.map_intersperse("\n", fn row ->
       row
       |> Enum.with_index()
       |> Enum.map(fn
@@ -208,7 +208,6 @@ defmodule AdventOfCode.Year2022.Day10 do
         _i -> ~c"  "
       end)
     end)
-    |> Enum.intersperse("\n")
     |> IO.chardata_to_string()
   end
 

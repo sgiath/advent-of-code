@@ -175,23 +175,21 @@ defmodule AdventOfCode.Year2024.Day09 do
   # Returns {:found, pos, updated_list} or :not_found
   defp find_and_update_space([], _file_size, _file_pos, _acc), do: :not_found
 
-  defp find_and_update_space([{space_pos, _} | _rest], _file_size, file_pos, _acc)
-       when space_pos >= file_pos do
+  defp find_and_update_space([{space_pos, _} | _rest], _file_size, file_pos, _acc) when space_pos >= file_pos do
     # Past the file position, no valid space found
     :not_found
   end
 
-  defp find_and_update_space([{space_pos, space_size} | rest], file_size, _file_pos, acc)
-       when space_size >= file_size do
+  defp find_and_update_space([{space_pos, space_size} | rest], file_size, _file_pos, acc) when space_size >= file_size do
     # Found a fitting space
     updated_list =
       if space_size == file_size do
         # Exact fit - remove space entirely
-        Enum.reverse(acc) ++ rest
+        Enum.reverse(acc, rest)
       else
         # Partial use - shrink and shift position
         new_space = {space_pos + file_size, space_size - file_size}
-        Enum.reverse(acc) ++ [new_space | rest]
+        Enum.reverse(acc, [new_space | rest])
       end
 
     {:found, space_pos, updated_list}

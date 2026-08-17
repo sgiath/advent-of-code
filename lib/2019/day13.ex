@@ -143,8 +143,7 @@ defmodule AdventOfCode.Year2019.Day13 do
     end
   end
 
-  defp joystick(%{ball_x: ball_x, paddle_x: paddle_x})
-       when is_integer(ball_x) and is_integer(paddle_x) do
+  defp joystick(%{ball_x: ball_x, paddle_x: paddle_x}) when is_integer(ball_x) and is_integer(paddle_x) do
     # Joystick input is -1 left, 0 neutral, 1 right.
     cond do
       ball_x < paddle_x -> -1

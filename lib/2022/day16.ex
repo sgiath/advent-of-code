@@ -27,8 +27,7 @@ defmodule AdventOfCode.Year2022.Day16 do
   def parse(input) do
     input
     |> String.split(["\n"], trim: true)
-    |> Enum.map(&parse_valve/1)
-    |> Enum.into(%{})
+    |> Map.new(&parse_valve/1)
   end
 
   def parse_valve(valve) do

@@ -101,13 +101,11 @@ defmodule AdventOfCode.Year2022.Day07 do
   @doc ~S"""
   Apply command to filesystem
   """
-  def apply_command({{:cd, "/"}, []}, %Filesystem{} = fs), do: %Filesystem{fs | wd: []}
+  def apply_command({{:cd, "/"}, []}, %Filesystem{} = fs), do: %{fs | wd: []}
 
-  def apply_command({{:cd, ".."}, []}, %Filesystem{wd: [_p | wd]} = fs),
-    do: %Filesystem{fs | wd: wd}
+  def apply_command({{:cd, ".."}, []}, %Filesystem{wd: [_p | wd]} = fs), do: %{fs | wd: wd}
 
-  def apply_command({{:cd, dir}, []}, %Filesystem{wd: wd} = fs),
-    do: %Filesystem{fs | wd: [dir | wd]}
+  def apply_command({{:cd, dir}, []}, %Filesystem{wd: wd} = fs), do: %{fs | wd: [dir | wd]}
 
   def apply_command({:ls, output}, %Filesystem{} = fs) do
     Enum.reduce(output, fs, fn
@@ -148,7 +146,7 @@ defmodule AdventOfCode.Year2022.Day07 do
   @doc ~S"""
   Recursively compute size of each folder in filesystem
   """
-  def compute_size(%Filesystem{root: root} = fs), do: %Filesystem{fs | root: compute_size(root)}
+  def compute_size(%Filesystem{root: root} = fs), do: %{fs | root: compute_size(root)}
 
   def compute_size(%Directory{size: :not_computed} = dir) do
     dir = Map.update!(dir, :dirs, &Enum.map(&1, fn {name, d} -> {name, compute_size(d)} end))

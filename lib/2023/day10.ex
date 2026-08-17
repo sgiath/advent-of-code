@@ -98,9 +98,7 @@ defmodule AdventOfCode.Year2023.Day10 do
     n4 = neigh(schema, {x, y + 1})
 
     [start | _rest] =
-      [[{x - 1, y} | n1], [{x + 1, y} | n2], [{x, y - 1} | n3], [{x, y + 1} | n4]]
-      |> Enum.filter(&({x, y} in &1))
-      |> List.first()
+      Enum.find([[{x - 1, y} | n1], [{x + 1, y} | n2], [{x, y - 1} | n3], [{x, y + 1} | n4]], &({x, y} in &1))
 
     {_schema, len} =
       schema
@@ -111,13 +109,13 @@ defmodule AdventOfCode.Year2023.Day10 do
   end
 
   def traverse(schema, {x, y}, at) do
-    [n1, n2] = schema |> neigh({x, y})
+    [n1, n2] = neigh(schema, {x, y})
     schema = put(schema, {x, y}, "#")
 
     cond do
       get(schema, n1) != "#" -> traverse(schema, n1, at + 1)
       get(schema, n2) != "#" -> traverse(schema, n2, at + 1)
-      :otherwise -> {schema, at}
+      true -> {schema, at}
     end
   end
 
@@ -135,9 +133,7 @@ defmodule AdventOfCode.Year2023.Day10 do
     n4 = neigh(schema, {x, y + 1})
 
     [start | _rest] =
-      [[{x - 1, y} | n1], [{x + 1, y} | n2], [{x, y - 1} | n3], [{x, y + 1} | n4]]
-      |> Enum.filter(&({x, y} in &1))
-      |> List.first()
+      Enum.find([[{x - 1, y} | n1], [{x + 1, y} | n2], [{x, y - 1} | n3], [{x, y + 1} | n4]], &({x, y} in &1))
 
     {schema, _len} =
       schema

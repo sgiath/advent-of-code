@@ -117,7 +117,7 @@ defmodule AdventOfCode.Year2024.Day13 do
     # rounded to integers
     r = Nx.round(s)
     # difference between actual result and rounded
-    d = Nx.subtract(s, r) |> Nx.abs()
+    d = s |> Nx.subtract(r) |> Nx.abs()
     # will [0, 0] if difference is greater then 0.0001
     c = Nx.greater(0.0001, d)
 

@@ -53,22 +53,19 @@ defmodule AdventOfCode.Year2023.Day03 do
     find_numbers({rest, y}, {[first - ?0], x, y}, final)
   end
 
-  def find_numbers({[{first, _x} | rest], y}, {current, x, y}, final)
-      when first >= ?0 and first <= ?9 do
+  def find_numbers({[{first, _x} | rest], y}, {current, x, y}, final) when first >= ?0 and first <= ?9 do
     find_numbers({rest, y}, {[first - ?0 | current], x, y}, final)
   end
 
   def find_numbers({[_first | rest], y}, nil, final), do: find_numbers({rest, y}, nil, final)
 
-  def find_numbers({[_first | rest], y}, current, final),
-    do: find_numbers({rest, y}, nil, [to_num(current) | final])
+  def find_numbers({[_first | rest], y}, current, final), do: find_numbers({rest, y}, nil, [to_num(current) | final])
 
   # convert list of digits (reversed) to actual number and add length
   def to_num(values, i \\ 0, acc \\ 0)
   def to_num({[], x, y}, i, acc), do: {acc, x, y, i}
 
-  def to_num({[v | rest], x, y}, i, acc),
-    do: to_num({rest, x, y}, i + 1, acc + v * Integer.pow(10, i))
+  def to_num({[v | rest], x, y}, i, acc), do: to_num({rest, x, y}, i + 1, acc + v * Integer.pow(10, i))
 
   # get all neighbors for a number
   def neighbors({value, x, y, l}, {l_x, l_y}) do

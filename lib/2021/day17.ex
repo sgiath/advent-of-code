@@ -74,14 +74,11 @@ defmodule AdventOfCode.Year2021.Day17 do
   def hit_or_miss(target, velocity, path \\ {0, 0})
 
   # too low or too far right - we missed the target
-  def hit_or_miss({{_x_min, x_max}, {y_min, _y_max}}, _velocity, {x, y})
-      when x > x_max or y < y_min,
-      do: 0
+  def hit_or_miss({{_x_min, x_max}, {y_min, _y_max}}, _velocity, {x, y}) when x > x_max or y < y_min, do: 0
 
   # we are on target
   def hit_or_miss({{x_min, x_max}, {y_min, y_max}}, _velocity, {x, y})
-      when x >= x_min and x <= x_max and y >= y_min and y <= y_max,
-      do: 1
+      when x >= x_min and x <= x_max and y >= y_min and y <= y_max, do: 1
 
   # next position
   def hit_or_miss(target, {x_v, y_v}, {x, y}) do
@@ -93,9 +90,12 @@ defmodule AdventOfCode.Year2021.Day17 do
   # ===============================================================================================
 
   def search_space_flow({{_x_min, x_max}, {y_min, _y_max}} = target) do
-    for x <- range(floor(:math.sqrt(x_max)), x_max), y <- range(-y_min, y_min) do
-      {x, y}
-    end
+    for_result =
+      for x <- range(floor(:math.sqrt(x_max)), x_max), y <- range(-y_min, y_min) do
+        {x, y}
+      end
+
+    for_result
     |> Flow.from_enumerable()
     |> Flow.partition()
     |> Flow.reduce(fn -> 0 end, &(hit_or_miss(target, &1) + &2))
@@ -105,13 +105,16 @@ defmodule AdventOfCode.Year2021.Day17 do
   end
 
   def search_space_task({{_x_min, x_max}, {y_min, _y_max}} = target) do
-    for x <- range(floor(:math.sqrt(x_max)), x_max) do
-      Task.async(fn ->
-        for y <- range(-y_min, y_min), reduce: 0 do
-          count -> count + hit_or_miss(target, {x, y})
-        end
-      end)
-    end
+    for_result =
+      for x <- range(floor(:math.sqrt(x_max)), x_max) do
+        Task.async(fn ->
+          for y <- range(-y_min, y_min), reduce: 0 do
+            count -> count + hit_or_miss(target, {x, y})
+          end
+        end)
+      end
+
+    for_result
     |> Task.await_many()
     |> Enum.sum()
   end

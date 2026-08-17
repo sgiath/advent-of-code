@@ -37,7 +37,7 @@ defmodule AdventOfCode.Year2022.Day14 do
       |> Enum.map(&elem(&1, 1))
       |> Enum.max()
 
-    {Enum.into(rocks, MapSet.new()), lowest}
+    {MapSet.new(rocks), lowest}
   end
 
   def parse_line(line) do

@@ -4,8 +4,8 @@ defmodule AdventOfCode do
   """
 
   defmacro __using__(opts) do
-    year = Keyword.fetch!(opts, :year) |> Integer.to_string()
-    day = Keyword.fetch!(opts, :day) |> Integer.to_string() |> String.pad_leading(2, "0")
+    year = opts |> Keyword.fetch!(:year) |> Integer.to_string()
+    day = opts |> Keyword.fetch!(:day) |> Integer.to_string() |> String.pad_leading(2, "0")
     path = Application.app_dir(:advent_of_code, ["priv", year, "day#{day}.in"])
 
     quote do

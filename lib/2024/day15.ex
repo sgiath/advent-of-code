@@ -176,8 +176,7 @@ defmodule AdventOfCode.Year2024.Day15 do
 
   # Calculate GPS sum directly from the Map
   def gps(map) do
-    map
-    |> Enum.reduce(0, fn
+    Enum.reduce(map, 0, fn
       {{x, y}, :box}, acc -> acc + 100 * y + x
       _, acc -> acc
     end)

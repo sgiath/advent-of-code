@@ -109,7 +109,7 @@ defmodule AdventOfCode.Year2019.Intcode.Machine do
       {:ok, %Instruction{opcode: :input, size: size, writes: [address]} = instruction} ->
         case Memory.store(memory, address, value) do
           {:ok, next_memory} ->
-            next_state = %State{
+            next_state = %{
               state
               | memory: next_memory,
                 instruction_pointer: ip + size,
@@ -139,7 +139,7 @@ defmodule AdventOfCode.Year2019.Intcode.Machine do
 
   @spec fail(State.t(), term()) :: State.t()
   def fail(%State{status: status} = state, _reason) when status in [:halted, :errored], do: state
-  def fail(%State{} = state, reason), do: %State{state | status: :errored, error: reason}
+  def fail(%State{} = state, reason), do: %{state | status: :errored, error: reason}
 
   defp run_event_loop(state) do
     case step(state) do
@@ -174,34 +174,26 @@ defmodule AdventOfCode.Year2019.Intcode.Machine do
   end
 
   defp execute(%State{} = state, %Instruction{opcode: :halt} = instruction) do
-    {:ok, :halt, %State{state | status: :halted, error: nil}, instruction}
+    {:ok, :halt, %{state | status: :halted, error: nil}, instruction}
   end
 
   defp execute(%State{} = state, %Instruction{opcode: :input, writes: [address]} = instruction) do
-    {:ok, {:input, address}, %State{state | status: :waiting_input, error: nil}, instruction}
+    {:ok, {:input, address}, %{state | status: :waiting_input, error: nil}, instruction}
   end
 
   defp execute(
          %State{instruction_pointer: ip} = state,
-         %Instruction{
-           opcode: :output,
-           size: size,
-           reads: [value]
-         } = instruction
+         %Instruction{opcode: :output, size: size, reads: [value]} = instruction
        ) do
-    next_state = %State{state | instruction_pointer: ip + size, status: :ready, error: nil}
+    next_state = %{state | instruction_pointer: ip + size, status: :ready, error: nil}
     {:ok, {:output, value}, next_state, instruction}
   end
 
   defp execute(
          %State{instruction_pointer: ip} = state,
-         %Instruction{
-           opcode: :adjust_relative_base,
-           size: size,
-           reads: [value]
-         } = instruction
+         %Instruction{opcode: :adjust_relative_base, size: size, reads: [value]} = instruction
        ) do
-    next_state = %State{
+    next_state = %{
       state
       | instruction_pointer: ip + size,
         relative_base: state.relative_base + value,
@@ -220,48 +212,24 @@ defmodule AdventOfCode.Year2019.Intcode.Machine do
     jump(state, instr, test == 0, target)
   end
 
-  defp execute(
-         %State{} = state,
-         %Instruction{opcode: :add, reads: [a, b], writes: [address]} = instr
-       ) do
+  defp execute(%State{} = state, %Instruction{opcode: :add, reads: [a, b], writes: [address]} = instr) do
     store_and_continue(state, instr, address, a + b)
   end
 
-  defp execute(
-         %State{} = state,
-         %Instruction{
-           opcode: :multiply,
-           reads: [a, b],
-           writes: [address]
-         } = instr
-       ) do
+  defp execute(%State{} = state, %Instruction{opcode: :multiply, reads: [a, b], writes: [address]} = instr) do
     store_and_continue(state, instr, address, a * b)
   end
 
-  defp execute(
-         %State{} = state,
-         %Instruction{
-           opcode: :less_than,
-           reads: [a, b],
-           writes: [address]
-         } = instr
-       ) do
+  defp execute(%State{} = state, %Instruction{opcode: :less_than, reads: [a, b], writes: [address]} = instr) do
     store_and_continue(state, instr, address, if(a < b, do: 1, else: 0))
   end
 
-  defp execute(
-         %State{} = state,
-         %Instruction{
-           opcode: :equals,
-           reads: [a, b],
-           writes: [address]
-         } = instr
-       ) do
+  defp execute(%State{} = state, %Instruction{opcode: :equals, reads: [a, b], writes: [address]} = instr) do
     store_and_continue(state, instr, address, if(a == b, do: 1, else: 0))
   end
 
   defp jump(%State{instruction_pointer: ip} = state, instruction, false, _target) do
-    next_state = %State{
+    next_state = %{
       state
       | instruction_pointer: ip + instruction.size,
         status: :ready,
@@ -277,19 +245,14 @@ defmodule AdventOfCode.Year2019.Intcode.Machine do
   end
 
   defp jump(%State{} = state, instruction, true, target) do
-    next_state = %State{state | instruction_pointer: target, status: :ready, error: nil}
+    next_state = %{state | instruction_pointer: target, status: :ready, error: nil}
     {:ok, :continue, next_state, instruction}
   end
 
-  defp store_and_continue(
-         %State{instruction_pointer: ip, memory: memory} = state,
-         instruction,
-         address,
-         value
-       ) do
+  defp store_and_continue(%State{instruction_pointer: ip, memory: memory} = state, instruction, address, value) do
     case Memory.store(memory, address, value) do
       {:ok, next_memory} ->
-        next_state = %State{
+        next_state = %{
           state
           | memory: next_memory,
             instruction_pointer: ip + instruction.size,
@@ -358,8 +321,7 @@ defmodule AdventOfCode.Year2019.Intcode.Machine do
     }
   end
 
-  defp maybe_put_raw_instruction(metadata, %State{instruction_pointer: ip}) when ip < 0,
-    do: metadata
+  defp maybe_put_raw_instruction(metadata, %State{instruction_pointer: ip}) when ip < 0, do: metadata
 
   defp maybe_put_raw_instruction(metadata, %State{memory: memory, instruction_pointer: ip}) do
     case Memory.fetch(memory, ip) do

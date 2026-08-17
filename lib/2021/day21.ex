@@ -112,11 +112,9 @@ defmodule AdventOfCode.Year2021.Day21 do
   end
 
   # Base cases: someone has won
-  defp compute_wins(_pos1, score1, _pos2, _score2, _turn, memo) when score1 >= 21,
-    do: {1, 0, memo}
+  defp compute_wins(_pos1, score1, _pos2, _score2, _turn, memo) when score1 >= 21, do: {1, 0, memo}
 
-  defp compute_wins(_pos1, _score1, _pos2, score2, _turn, memo) when score2 >= 21,
-    do: {0, 1, memo}
+  defp compute_wins(_pos1, _score1, _pos2, score2, _turn, memo) when score2 >= 21, do: {0, 1, memo}
 
   # Player 1's turn
   defp compute_wins(pos1, score1, pos2, score2, true, memo) do

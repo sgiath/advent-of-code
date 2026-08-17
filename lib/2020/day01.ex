@@ -58,8 +58,7 @@ defmodule AdventOfCode.Year2020.Day01 do
     find_sum_three(filtered, third, reversed)
   end
 
-  def find_sum_three([_, f | first], [s | _], [s | _]),
-    do: find_sum_three([f | first], first, Enum.reverse(first))
+  def find_sum_three([_, f | first], [s | _], [s | _]), do: find_sum_three([f | first], first, Enum.reverse(first))
 
   def find_sum_three([f | first], [s | second], [t | third]) when f + s + t > 2020 do
     find_sum_three([f | first], [s | second], third)

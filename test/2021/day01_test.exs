@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2021.Day01.Test do
 
   alias AdventOfCode.Year2021.Day01
 
-  doctest AdventOfCode.Year2021.Day01
+  doctest Day01
 
   describe "part 1" do
     test "pattern matching" do

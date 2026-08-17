@@ -1,9 +1,9 @@
 defmodule AdventOfCode.Year2019.Intcode.Telemetry.Logger do
   @moduledoc false
 
-  require Logger
-
   alias AdventOfCode.Year2019.Intcode.Telemetry
+
+  require Logger
 
   @handler_id {__MODULE__, :logger}
 

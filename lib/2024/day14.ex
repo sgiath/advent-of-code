@@ -32,8 +32,7 @@ defmodule AdventOfCode.Year2024.Day14 do
     |> Enum.map(fn robot ->
       ["p", x, y, "v", vx, vy] = String.split(robot, ["=", ",", " "], trim: true)
 
-      {{String.to_integer(x), String.to_integer(y)},
-       {String.to_integer(vx), String.to_integer(vy)}}
+      {{String.to_integer(x), String.to_integer(y)}, {String.to_integer(vx), String.to_integer(vy)}}
     end)
   end
 
@@ -103,8 +102,8 @@ defmodule AdventOfCode.Year2024.Day14 do
 
   def print(robots) do
     # construct empty map
-    line = Stream.cycle(["  "]) |> Enum.take(101)
-    map = Stream.cycle([line]) |> Enum.take(103)
+    line = ["  "] |> Stream.cycle() |> Enum.take(101)
+    map = [line] |> Stream.cycle() |> Enum.take(103)
 
     IO.puts("+-" <> String.duplicate("--", 101) <> "-+")
 

@@ -120,17 +120,20 @@ defmodule AdventOfCode.Year2021.Day20 do
     # Build new grid - iterate over output coordinates
     # Input grid[r][c] corresponds to output coordinates (r, c)
     # We need to read from grid[r-1..r+1][c-1..c+1] for each output pixel
-    new_grid =
+    # Source coordinates in old grid
+    for_result =
       for row <- 0..(new_h - 1) do
-        for col <- 0..(new_w - 1) do
-          # Source coordinates in old grid
-          sr = row - 1
-          sc = col - 1
-          elem(alg, index9(grid, h, w, sr, sc, default))
-        end
-        |> List.to_tuple()
+        for_result =
+          for col <- 0..(new_w - 1) do
+            sr = row - 1
+            sc = col - 1
+            elem(alg, index9(grid, h, w, sr, sc, default))
+          end
+
+        List.to_tuple(for_result)
       end
-      |> List.to_tuple()
+
+    new_grid = List.to_tuple(for_result)
 
     {new_grid, new_h, new_w}
   end

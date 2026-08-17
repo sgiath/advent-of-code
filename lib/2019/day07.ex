@@ -99,8 +99,7 @@ defmodule AdventOfCode.Year2019.Day07 do
         |> route_feedback()
 
       {:intcode_halt, pid} ->
-        %{state | halted: MapSet.put(state.halted, pid)}
-        |> route_feedback()
+        route_feedback(%{state | halted: MapSet.put(state.halted, pid)})
 
       {:intcode_error, pid, reason} ->
         raise "Intcode amplifier #{inspect(pid)} failed: #{inspect(reason)}"

@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2019.Day12.Test do
 
   alias AdventOfCode.Year2019.Day12
 
-  doctest AdventOfCode.Year2019.Day12
+  doctest Day12
 
   @example_input """
   <x=-1, y=0, z=2>

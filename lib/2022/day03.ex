@@ -43,8 +43,7 @@ defmodule AdventOfCode.Year2022.Day03 do
     |> Enum.sum()
   end
 
-  defp split(data),
-    do: {split(data, div(length(data), 2)), split(data, -div(length(data), 2))}
+  defp split(data), do: {split(data, div(length(data), 2)), split(data, -div(length(data), 2))}
 
   defp split(data, l) do
     data
@@ -75,17 +74,14 @@ defmodule AdventOfCode.Year2022.Day03 do
 
   defp find_dup2({[x | _list1], [x | _list2], [x | _list3]}), do: x
 
-  defp find_dup2({[x | list1], [y | _list2] = list2, [z | _list3] = list3})
-       when x <= y and x <= z,
-       do: find_dup2({list1, list2, list3})
+  defp find_dup2({[x | list1], [y | _list2] = list2, [z | _list3] = list3}) when x <= y and x <= z,
+    do: find_dup2({list1, list2, list3})
 
-  defp find_dup2({[x | _list1] = list1, [y | list2], [z | _list3] = list3})
-       when y <= x and y <= z,
-       do: find_dup2({list1, list2, list3})
+  defp find_dup2({[x | _list1] = list1, [y | list2], [z | _list3] = list3}) when y <= x and y <= z,
+    do: find_dup2({list1, list2, list3})
 
-  defp find_dup2({[x | _list1] = list1, [y | _list2] = list2, [z | list3]})
-       when z <= x and z <= y,
-       do: find_dup2({list1, list2, list3})
+  defp find_dup2({[x | _list1] = list1, [y | _list2] = list2, [z | list3]}) when z <= x and z <= y,
+    do: find_dup2({list1, list2, list3})
 
   # =============================================================================================
   # Utils

@@ -49,8 +49,7 @@ defmodule AdventOfCode.Year2021.Day02 do
     |> Tuple.product()
   end
 
-  def count_aim_reducer("forward " <> val, {h, d, a}),
-    do: {h + String.to_integer(val), d + a * String.to_integer(val), a}
+  def count_aim_reducer("forward " <> val, {h, d, a}), do: {h + String.to_integer(val), d + a * String.to_integer(val), a}
 
   def count_aim_reducer("down " <> val, {h, d, a}), do: {h, d, a + String.to_integer(val)}
   def count_aim_reducer("up " <> val, {h, d, a}), do: {h, d, a - String.to_integer(val)}

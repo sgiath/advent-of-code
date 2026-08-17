@@ -40,7 +40,7 @@ defmodule AdventOfCode.Year2021.Day13 do
     |> String.split(["\n", ","], trim: true)
     |> Enum.map(&String.to_integer/1)
     |> Enum.chunk_every(2)
-    |> Enum.into(MapSet.new(), &List.to_tuple/1)
+    |> MapSet.new(&List.to_tuple/1)
   end
 
   def parse_folds(folds) do
@@ -95,11 +95,14 @@ defmodule AdventOfCode.Year2021.Day13 do
     {max_x, max_y} =
       Enum.reduce(dots, {0, 0}, fn {x, y}, {m_x, m_y} -> {max(x, m_x), max(y, m_y)} end)
 
-    for y <- 0..max_y do
-      for x <- 0..max_x do
-        if MapSet.member?(dots, {x, y}), do: ~c"██", else: ~c"  "
+    for_result =
+      for y <- 0..max_y do
+        for x <- 0..max_x do
+          if MapSet.member?(dots, {x, y}), do: ~c"██", else: ~c"  "
+        end
       end
-    end
+
+    for_result
     |> Enum.intersperse("\n")
     |> IO.chardata_to_string()
   end

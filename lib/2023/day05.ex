@@ -71,8 +71,7 @@ defmodule AdventOfCode.Year2023.Day05 do
   def parse_map(data) do
     [_head | ranges] = String.split(data, "\n", trim: true)
 
-    ranges
-    |> Enum.map(fn range ->
+    Enum.map(ranges, fn range ->
       [d, s, l] =
         range
         |> String.split(" ", trim: true)

@@ -91,7 +91,8 @@ defmodule AdventOfCode.Year2025.Day02 do
     ranges = parse(input)
     {min_val, max_val} = ranges_bounds(ranges)
 
-    generate_pairs(min_val, max_val)
+    min_val
+    |> generate_pairs(max_val)
     |> Enum.filter(&in_any_range?(&1, ranges))
     |> Enum.sum()
   end
@@ -100,7 +101,8 @@ defmodule AdventOfCode.Year2025.Day02 do
     ranges = parse(input)
     {min_val, max_val} = ranges_bounds(ranges)
 
-    generate_repeating(min_val, max_val)
+    min_val
+    |> generate_repeating(max_val)
     |> Enum.filter(&in_any_range?(&1, ranges))
     |> Enum.sum()
   end
@@ -121,7 +123,8 @@ defmodule AdventOfCode.Year2025.Day02 do
   # For pattern length L, invalid number = pattern × (10^L + 1)
   # Example: pattern=12, L=2 → 12 × 101 = 1212
   defp generate_pairs(min_val, max_val) do
-    Stream.unfold(1, fn len ->
+    1
+    |> Stream.unfold(fn len ->
       multiplier = pow10(len) + 1
       pattern_min = max(if(len == 1, do: 1, else: pow10(len - 1)), div_ceil(min_val, multiplier))
       pattern_max = min(pow10(len) - 1, div(max_val, multiplier))
@@ -144,22 +147,24 @@ defmodule AdventOfCode.Year2025.Day02 do
   # Generate all repeating invalid numbers (pattern repeated 2+ times)
   # Generates patterns of each length repeated k times (k >= 2)
   defp generate_repeating(min_val, max_val) do
-    max_digits = Integer.digits(max_val) |> length()
+    max_digits = max_val |> Integer.digits() |> length()
 
     # For each total digit count from 2 to max_digits
-    for total_digits <- 2..max_digits,
-        # For each pattern length that divides total_digits and allows 2+ repetitions
-        pattern_len <- 1..div(total_digits, 2),
-        rem(total_digits, pattern_len) == 0,
-        # Generate all valid patterns
-        pattern <- pattern_range(pattern_len),
-        # Build the repeated number
-        num = repeat_pattern(pattern, div(total_digits, pattern_len)),
-        # Filter to valid range
-        num >= min_val and num <= max_val do
-      num
-    end
-    |> Enum.uniq()
+    for_result =
+      for total_digits <- 2..max_digits,
+          # For each pattern length that divides total_digits and allows 2+ repetitions
+          pattern_len <- 1..div(total_digits, 2),
+          rem(total_digits, pattern_len) == 0,
+          # Generate all valid patterns
+          pattern <- pattern_range(pattern_len),
+          # Build the repeated number
+          num = repeat_pattern(pattern, div(total_digits, pattern_len)),
+          # Filter to valid range
+          num >= min_val and num <= max_val do
+        num
+      end
+
+    Enum.uniq(for_result)
   end
 
   # Range of valid patterns for a given length (no leading zeros)

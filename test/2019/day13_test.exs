@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2019.Day13.Test do
 
   alias AdventOfCode.Year2019.Day13
 
-  doctest AdventOfCode.Year2019.Day13
+  doctest Day13
 
   @free_play_example """
   1,0,0,0,104,0,104,0,104,3,104,2,104,0,104,4,3,50,104,-1,104,0,4,50,99

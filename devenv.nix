@@ -1,19 +1,27 @@
-{ pkgs, ... }:
-
+{ pkgs, inputs, ... }:
+let
+  beamPackages = pkgs.beamMinimal29Packages;
+  expert = inputs.expert.packages.${pkgs.stdenv.system}.default.override {
+    inherit beamPackages;
+  };
+in
 {
-  dotenv.disableHint = true;
-
   packages = with pkgs; [ git ];
 
-  languages.elixir = {
-    enable = true;
-    package = pkgs.beam_minimal.packages.erlang_29.elixir_1_20;
+  languages = {
+    nix.enable = true;
+    shell.enable = true;
+    elixir = {
+      enable = true;
+      package = beamPackages.elixir_1_20;
+      lsp = {
+        enable = true;
+        package = expert;
+      };
+    };
   };
 
-  enterTest = ''
-    mix test
-  '';
-
+  dotenv.disableHint = true;
   env = {
     MIX_OS_DEPS_COMPILE_PARTITION_COUNT = "16";
     ERL_AFLAGS = "+pc unicode -kernel shell_history enabled";

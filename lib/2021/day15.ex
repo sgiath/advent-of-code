@@ -119,8 +119,7 @@ defmodule AdventOfCode.Year2021.Day15 do
     try_pdict(x, y + 1, d, buckets, grid, size)
   end
 
-  defp try_pdict(nx, ny, d, buckets, grid, size)
-       when nx >= 0 and nx < size and ny >= 0 and ny < size do
+  defp try_pdict(nx, ny, d, buckets, grid, size) when nx >= 0 and nx < size and ny >= 0 and ny < size do
     pos = ny * size + nx
     weight = :binary.at(grid, pos)
     new_d = d + weight
@@ -205,8 +204,7 @@ defmodule AdventOfCode.Year2021.Day15 do
     try_pdict_exp(x, y + 1, d, buckets, grid, size)
   end
 
-  defp try_pdict_exp(nx, ny, d, buckets, grid, size)
-       when nx >= 0 and nx < size and ny >= 0 and ny < size do
+  defp try_pdict_exp(nx, ny, d, buckets, grid, size) when nx >= 0 and nx < size and ny >= 0 and ny < size do
     pos = ny * size + nx
     weight = :binary.at(grid, pos)
     new_d = d + weight

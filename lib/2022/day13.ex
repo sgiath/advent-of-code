@@ -84,27 +84,19 @@ defmodule AdventOfCode.Year2022.Day13 do
   def correct_order?({[], [_right | _rest]}), do: true
   def correct_order?({[_left | _rest], []}), do: false
 
-  def correct_order?({[left | rest1], [right | rest2]}),
-    do: correct_order?({left, right}, {rest1, rest2})
+  def correct_order?({[left | rest1], [right | rest2]}), do: correct_order?({left, right}, {rest1, rest2})
 
-  def correct_order?([rest1 | rest]),
-    do: correct_order?(rest1, rest)
+  def correct_order?([rest1 | rest]), do: correct_order?(rest1, rest)
 
-  def correct_order?(left, right) when is_list(left) and is_list(right),
-    do: correct_order?({left, right})
+  def correct_order?(left, right) when is_list(left) and is_list(right), do: correct_order?({left, right})
 
   # both are integers
-  def correct_order?({left, right}, _rest)
-      when is_integer(left) and is_integer(right) and left < right,
-      do: true
+  def correct_order?({left, right}, _rest) when is_integer(left) and is_integer(right) and left < right, do: true
 
-  def correct_order?({left, right}, _rest)
-      when is_integer(left) and is_integer(right) and left > right,
-      do: false
+  def correct_order?({left, right}, _rest) when is_integer(left) and is_integer(right) and left > right, do: false
 
-  def correct_order?({left, right}, rest)
-      when is_integer(left) and is_integer(right) and left == right,
-      do: correct_order?(rest)
+  def correct_order?({left, right}, rest) when is_integer(left) and is_integer(right) and left == right,
+    do: correct_order?(rest)
 
   # exactly one is integer
   def correct_order?({left, right}, rest) when is_list(left) and is_integer(right),

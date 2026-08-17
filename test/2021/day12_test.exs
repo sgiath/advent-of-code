@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2021.Day12.Test do
 
   alias AdventOfCode.Year2021.Day12
 
-  doctest AdventOfCode.Year2021.Day12
+  doctest Day12
 
   @larger_test """
   dc-end

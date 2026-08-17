@@ -83,7 +83,7 @@ defmodule AdventOfCode.Year2019.Intcode.Test do
     end
 
     test "decodes relative parameters" do
-      state = %State{Machine.new([204, -1]) | relative_base: 1}
+      state = %{Machine.new([204, -1]) | relative_base: 1}
 
       assert {:ok, %Instruction{opcode: :output, reads: [204], writes: []}} =
                Instruction.decode(state)
@@ -103,12 +103,12 @@ defmodule AdventOfCode.Year2019.Intcode.Test do
 
     test "ignores unused mode digits outside opcode arity" do
       assert {:ok, %Instruction{opcode: :halt, size: 1}} =
-               Instruction.decode(Machine.new([11199]))
+               Instruction.decode(Machine.new([11_199]))
     end
 
     test "rejects negative resolved addresses" do
       assert Instruction.decode(Machine.new([4, -1])) == {:error, {:invalid_address, -1}}
-      state = %State{Machine.new([203, -2]) | relative_base: 1}
+      state = %{Machine.new([203, -2]) | relative_base: 1}
       assert Instruction.decode(state) == {:error, {:invalid_address, -1}}
     end
   end
@@ -331,8 +331,7 @@ defmodule AdventOfCode.Year2019.Intcode.Test do
     end
   end
 
-  defp event_names(events),
-    do: Enum.map(events, fn {event, _measurements, _metadata} -> event end)
+  defp event_names(events), do: Enum.map(events, fn {event, _measurements, _metadata} -> event end)
 
   defp step_start, do: [:advent_of_code, :intcode, :machine, :step, :start]
   defp step_stop, do: [:advent_of_code, :intcode, :machine, :step, :stop]

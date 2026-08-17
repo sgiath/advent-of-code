@@ -69,16 +69,13 @@ defmodule AdventOfCode.Year2019.Day11 do
 
     # Only white panels matter for the final registration. The bounds keep the
     # output tight around the painted letters.
-    min_y..max_y
-    |> Enum.map(fn y ->
+    Enum.map_join(min_y..max_y, "\n", fn y ->
       min_x..max_x
-      |> Enum.map(fn x ->
+      |> Enum.map_join(fn x ->
         if Map.get(panels, {x, y}, @black) == @white, do: "#", else: " "
       end)
-      |> Enum.join()
       |> String.trim_trailing()
     end)
-    |> Enum.join("\n")
   end
 
   # =============================================================================================

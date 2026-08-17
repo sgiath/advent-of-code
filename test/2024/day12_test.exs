@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2024.Day12.Test do
 
   alias AdventOfCode.Year2024.Day12
 
-  doctest AdventOfCode.Year2024.Day12
+  doctest Day12
 
   @tag skip: "not implemented"
   test "part 1" do

@@ -44,8 +44,7 @@ defmodule AdventOfCode.Year2024.Day04 do
   def xmas(puzzle, size, pos \\ {0, 0}, result \\ 0)
 
   # X is out of bounds, go to next line
-  def xmas(puzzle, size, {x, y}, result) when x == size,
-    do: xmas(puzzle, size, {0, y + 1}, result)
+  def xmas(puzzle, size, {x, y}, result) when x == size, do: xmas(puzzle, size, {0, y + 1}, result)
 
   # Y is out of bounds, return result
   def xmas(_puzzle, size, {_x, y}, result) when y == size, do: result
@@ -103,8 +102,7 @@ defmodule AdventOfCode.Year2024.Day04 do
   def x_mas(puzzle, size, pos \\ {0, 0}, result \\ 0)
 
   # X is out of bounds, go to next line
-  def x_mas(puzzle, size, {x, y}, result) when x == size,
-    do: x_mas(puzzle, size, {0, y + 1}, result)
+  def x_mas(puzzle, size, {x, y}, result) when x == size, do: x_mas(puzzle, size, {0, y + 1}, result)
 
   # Y is out of bounds, return result
   def x_mas(_puzzle, size, {_x, y}, result) when y == size, do: result

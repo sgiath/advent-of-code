@@ -28,8 +28,7 @@ defmodule AdventOfCode.Year2022.Day17 do
   end
 
   typedstruct module: State do
-    field :chamber, MapSet.t(),
-      default: MapSet.new([{0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}])
+    field :chamber, MapSet.t(), default: MapSet.new([{0, 0}, {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}])
 
     field :movements, [:r | :l], default: []
     field :mov_backup, [:r | :l], enforce: true
@@ -75,8 +74,7 @@ defmodule AdventOfCode.Year2022.Day17 do
     sim_fall(state, [{h + 4, 2}, {h + 4, 3}, {h + 5, 2}, {h + 5, 3}])
   end
 
-  def sim_fall(%State{movements: [], mov_backup: m} = state, rock),
-    do: sim_fall(%State{state | movements: m}, rock)
+  def sim_fall(%State{movements: [], mov_backup: m} = state, rock), do: sim_fall(%{state | movements: m}, rock)
 
   def sim_fall(%State{} = state, rock) do
     case pop_in(state, [Access.key!(:movements), Access.at!(0)]) do
@@ -138,9 +136,12 @@ defmodule AdventOfCode.Year2022.Day17 do
   # =============================================================================================
 
   def draw(%State{chamber: c, height: h}) do
-    for x <- 0..(h + 4), y <- 0..6 do
-      if MapSet.member?(c, {x, y}), do: "#", else: "."
-    end
+    for_result =
+      for x <- 0..(h + 4), y <- 0..6 do
+        if MapSet.member?(c, {x, y}), do: "#", else: "."
+      end
+
+    for_result
     |> Enum.chunk_every(7)
     |> Enum.reverse()
     |> Enum.intersperse("|\n|")

@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2022.Day05.Test do
 
   alias AdventOfCode.Year2022.Day05
 
-  doctest AdventOfCode.Year2022.Day05
+  doctest Day05
 
   test "part 1" do
     assert Day05.part1(Day05.test_input()) == "CMZ"

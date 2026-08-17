@@ -54,8 +54,7 @@ defmodule Mix.Tasks.AdventOfCode.Bench do
       if is_list(test_inputs) do
         test_inputs
         |> Enum.with_index()
-        |> Enum.map(fn {input, index} -> {"small#{index}", input} end)
-        |> Enum.into(%{})
+        |> Map.new(fn {input, index} -> {"small#{index}", input} end)
         |> Map.put("big", module.input())
       else
         %{"small" => test_inputs, "big" => module.input()}

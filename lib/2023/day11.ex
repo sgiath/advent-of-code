@@ -28,7 +28,7 @@ defmodule AdventOfCode.Year2023.Day11 do
     map =
       input
       |> String.split(["\n"], trim: true)
-      |> Enum.map(&(&1 |> String.graphemes()))
+      |> Enum.map(&String.graphemes(&1))
 
     empty_rows =
       map

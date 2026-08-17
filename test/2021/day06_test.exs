@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2021.Day06.Test do
 
   alias AdventOfCode.Year2021.Day06
 
-  doctest AdventOfCode.Year2021.Day06
+  doctest Day06
 
   describe "part 1" do
     test "recursion" do

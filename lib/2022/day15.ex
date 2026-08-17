@@ -41,8 +41,7 @@ defmodule AdventOfCode.Year2022.Day15 do
         line
       )
 
-    {{String.to_integer(xs), String.to_integer(ys)},
-     {String.to_integer(xb), String.to_integer(yb)}}
+    {{String.to_integer(xs), String.to_integer(ys)}, {String.to_integer(xb), String.to_integer(yb)}}
   end
 
   # =============================================================================================
@@ -83,25 +82,28 @@ defmodule AdventOfCode.Year2022.Day15 do
   def part2(input, limit \\ 20) do
     sensors = parse(input)
 
-    for row <- 0..limit do
-      sensors
-      |> Enum.reduce([], fn {{xs, ys}, {xb, yb}}, map ->
-        d = distance({xs, ys}, {xb, yb})
+    for_result =
+      for row <- 0..limit do
+        sensors
+        |> Enum.reduce([], fn {{xs, ys}, {xb, yb}}, map ->
+          d = distance({xs, ys}, {xb, yb})
 
-        if row in (ys - d)..(ys + d) do
-          [{max(xs - d + abs(ys - row), 0), min(xs + d - abs(ys - row), limit)} | map]
-        else
-          map
-        end
-      end)
-      |> Enum.sort_by(&elem(&1, 0))
-      |> Enum.reduce([], fn
-        x, [] -> [x]
-        {x1, x2}, [{f1, f2} | acc] when x1 <= f2 and x2 >= f2 -> [{f1, x2} | acc]
-        {x1, x2}, [{f1, f2} | acc] when x1 <= f2 and x2 <= f2 -> [{f1, f2} | acc]
-        x, acc -> [x | acc]
-      end)
-    end
+          if row in (ys - d)..(ys + d) do
+            [{max(xs - d + abs(ys - row), 0), min(xs + d - abs(ys - row), limit)} | map]
+          else
+            map
+          end
+        end)
+        |> Enum.sort_by(&elem(&1, 0))
+        |> Enum.reduce([], fn
+          x, [] -> [x]
+          {x1, x2}, [{f1, f2} | acc] when x1 <= f2 and x2 >= f2 -> [{f1, x2} | acc]
+          {x1, x2}, [{f1, f2} | acc] when x1 <= f2 and x2 <= f2 -> [{f1, f2} | acc]
+          x, acc -> [x | acc]
+        end)
+      end
+
+    for_result
     |> Enum.with_index()
     |> Enum.reject(&(elem(&1, 0) == [{0, limit}]))
     |> Enum.map(fn {[{x1, _x2}, {_x3, _x4}], y} -> {x1 - 1, y} end)

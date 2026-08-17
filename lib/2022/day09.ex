@@ -76,38 +76,30 @@ defmodule AdventOfCode.Year2022.Day09 do
     end)
   end
 
-  def right_step({{xh, yh}, {xt, yt}}) when xh > xt and yh > yt,
-    do: {{xh + 1, yh}, {xt + 1, yt + 1}}
+  def right_step({{xh, yh}, {xt, yt}}) when xh > xt and yh > yt, do: {{xh + 1, yh}, {xt + 1, yt + 1}}
 
-  def right_step({{xh, yh}, {xt, yt}}) when xh > xt and yh < yt,
-    do: {{xh + 1, yh}, {xt + 1, yt - 1}}
+  def right_step({{xh, yh}, {xt, yt}}) when xh > xt and yh < yt, do: {{xh + 1, yh}, {xt + 1, yt - 1}}
 
   def right_step({{xh, yh}, {xt, yt}}) when xh > xt, do: {{xh + 1, yh}, {xt + 1, yt}}
   def right_step({{xh, yh}, {xt, yt}}), do: {{xh + 1, yh}, {xt, yt}}
 
-  def left_step({{xh, yh}, {xt, yt}}) when xh < xt and yh > yt,
-    do: {{xh - 1, yh}, {xt - 1, yt + 1}}
+  def left_step({{xh, yh}, {xt, yt}}) when xh < xt and yh > yt, do: {{xh - 1, yh}, {xt - 1, yt + 1}}
 
-  def left_step({{xh, yh}, {xt, yt}}) when xh < xt and yh < yt,
-    do: {{xh - 1, yh}, {xt - 1, yt - 1}}
+  def left_step({{xh, yh}, {xt, yt}}) when xh < xt and yh < yt, do: {{xh - 1, yh}, {xt - 1, yt - 1}}
 
   def left_step({{xh, yh}, {xt, yt}}) when xh < xt, do: {{xh - 1, yh}, {xt - 1, yt}}
   def left_step({{xh, yh}, {xt, yt}}), do: {{xh - 1, yh}, {xt, yt}}
 
-  def up_step({{xh, yh}, {xt, yt}}) when xh > xt and yh > yt,
-    do: {{xh, yh + 1}, {xt + 1, yt + 1}}
+  def up_step({{xh, yh}, {xt, yt}}) when xh > xt and yh > yt, do: {{xh, yh + 1}, {xt + 1, yt + 1}}
 
-  def up_step({{xh, yh}, {xt, yt}}) when xh < xt and yh > yt,
-    do: {{xh, yh + 1}, {xt - 1, yt + 1}}
+  def up_step({{xh, yh}, {xt, yt}}) when xh < xt and yh > yt, do: {{xh, yh + 1}, {xt - 1, yt + 1}}
 
   def up_step({{xh, yh}, {xt, yt}}) when xh > xt, do: {{xh, yh + 1}, {xt, yt + 1}}
   def up_step({{xh, yh}, {xt, yt}}), do: {{xh, yh + 1}, {xt, yt}}
 
-  def down_step({{xh, yh}, {xt, yt}}) when xh > xt and yh < yt,
-    do: {{xh, yh - 1}, {xt + 1, yt - 1}}
+  def down_step({{xh, yh}, {xt, yt}}) when xh > xt and yh < yt, do: {{xh, yh - 1}, {xt + 1, yt - 1}}
 
-  def down_step({{xh, yh}, {xt, yt}}) when xh < xt and yh < yt,
-    do: {{xh, yh - 1}, {xt - 1, yt - 1}}
+  def down_step({{xh, yh}, {xt, yt}}) when xh < xt and yh < yt, do: {{xh, yh - 1}, {xt - 1, yt - 1}}
 
   def down_step({{xh, yh}, {xt, yt}}) when xh < xt, do: {{xh, yh - 1}, {xt, yt - 1}}
   def down_step({{xh, yh}, {xt, yt}}), do: {{xh, yh - 1}, {xt, yt}}

@@ -29,14 +29,15 @@ defmodule AdventOfCode.MixProject do
       {:nimble_parsec, "~> 1.4"},
 
       # fast math
-      {:nx, "~> 0.12"},
-      {:exla, "~> 0.12"},
+      {:nx, "~> 0.13"},
+      {:exla, "~> 0.13"},
 
       # download inputs
-      {:req, "~> 0.5"},
+      {:req, "~> 0.7"},
 
       # benchmarking and testing
       {:benchee, "~> 1.5", only: [:dev, :test]},
+      {:styler, "~> 1.12", only: [:dev, :test], runtime: false},
       {:mix_test_watch, "~> 1.4", only: :dev, runtime: false}
     ]
   end

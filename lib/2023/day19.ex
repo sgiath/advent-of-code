@@ -37,8 +37,7 @@ defmodule AdventOfCode.Year2023.Day19 do
     {
       workflows
       |> String.split("\n", trim: true)
-      |> Enum.map(&parse_workflow/1)
-      |> Enum.into(%{}),
+      |> Map.new(&parse_workflow/1),
       ratings |> String.split("\n", trim: true) |> Enum.map(&parse_ratings/1)
     }
   end

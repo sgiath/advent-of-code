@@ -3,14 +3,14 @@ defmodule AdventOfCode.Year2024.Day16.Test do
 
   alias AdventOfCode.Year2024.Day16
 
-  doctest AdventOfCode.Year2024.Day16
+  doctest Day16
 
   @tag skip: "not implemented"
   test "part 1" do
     [input1, input2] = Day16.test_input()
 
     assert Day16.part1(input1) == 7036
-    assert Day16.part1(input2) == 11048
+    assert Day16.part1(input2) == 11_048
     assert Day16.part1(Day16.input()) == 0
   end
 

@@ -103,7 +103,7 @@ defmodule AdventOfCode.Year2021.Day11 do
         check_flashes(neighbors(key, keys), Map.put(grid, key, 0), MapSet.put(flashed, key))
 
       # octopus not flashes -> increase by 1
-      :otherwise ->
+      true ->
         check_flashes(keys, Map.update!(grid, key, &(&1 + 1)), flashed)
     end
   end

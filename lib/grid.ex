@@ -1,4 +1,5 @@
 defmodule AdventOfCode.Grid do
+  @moduledoc false
   use TypedStruct
 
   typedstruct do
@@ -31,9 +32,7 @@ defmodule AdventOfCode.Grid do
       |> :array.fix()
 
     reverse_pallete =
-      pallete
-      |> Enum.map(fn {key, val} -> {val, key} end)
-      |> Enum.into(%{})
+      Map.new(pallete, fn {key, val} -> {val, key} end)
 
     %__MODULE__{
       data: grid,
@@ -53,7 +52,7 @@ defmodule AdventOfCode.Grid do
   def set(%__MODULE__{size: {_sx, sy}}, {_x, y}, _val) when y >= sy, do: :out_of_bounds
 
   def set(%__MODULE__{data: data, size: {sx, _sy}} = grid, {x, y}, val) do
-    %__MODULE__{grid | data: :array.set(y * sx + x, val, data)}
+    %{grid | data: :array.set(y * sx + x, val, data)}
   end
 
   def find(%__MODULE__{data: data, size: {sx, _sy}}, val) do

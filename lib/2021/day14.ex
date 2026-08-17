@@ -35,7 +35,7 @@ defmodule AdventOfCode.Year2021.Day14 do
   def parse(input) do
     [template | pairs] = String.split(input, "\n", trim: true)
 
-    pairs = Enum.into(pairs, %{}, fn <<a::8, b::8, " -> ", c::8>> -> {[a, b], c} end)
+    pairs = Map.new(pairs, fn <<a::8, b::8, " -> ", c::8>> -> {[a, b], c} end)
 
     {String.to_charlist(template), pairs}
   end

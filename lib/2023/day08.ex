@@ -57,12 +57,10 @@ defmodule AdventOfCode.Year2023.Day08 do
   end
 
   def parse_network(network) do
-    Enum.map(network, fn
-      <<id::binary-size(3), " = (", <<left::binary-size(3)>>, ", ", <<right::binary-size(3)>>,
-        ")">> ->
+    Map.new(network, fn
+      <<id::binary-size(3), " = (", <<left::binary-size(3)>>, ", ", <<right::binary-size(3)>>, ")">> ->
         {id, [left, right]}
     end)
-    |> Enum.into(%{})
   end
 
   # =============================================================================================

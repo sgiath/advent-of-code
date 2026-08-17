@@ -41,7 +41,9 @@ defmodule AdventOfCode.Year2024.Day03 do
   # new parsing using NimbleParsec
 
   mul =
-    ignore(string("mul("))
+    "mul("
+    |> string()
+    |> ignore()
     |> integer(min: 1, max: 3)
     |> ignore(string(","))
     |> integer(min: 1, max: 3)
@@ -49,14 +51,18 @@ defmodule AdventOfCode.Year2024.Day03 do
     |> tag(:mul)
 
   enable =
-    ignore(string("do()"))
+    "do()"
+    |> string()
+    |> ignore()
     |> tag(:do)
 
   disable =
-    ignore(string("don't()"))
+    "don't()"
+    |> string()
+    |> ignore()
     |> tag(:dont)
 
-  defparsec :program, choice([mul, enable, disable]) |> eventually() |> repeat()
+  defparsec :program, [mul, enable, disable] |> choice() |> eventually() |> repeat()
 
   def parse(input) do
     {:ok, instructions, _rest, _context, _line, _offset} = program(input)

@@ -133,12 +133,12 @@ defmodule AdventOfCode.Year2019.Intcode do
 
   use GenServer
 
-  require Logger
-
   alias __MODULE__.IO, as: IntcodeIO
   alias __MODULE__.Machine
   alias __MODULE__.Memory
   alias __MODULE__.State
+
+  require Logger
 
   @type adapter_state :: %{
           machine: State.t(),
@@ -362,8 +362,7 @@ defmodule AdventOfCode.Year2019.Intcode do
     end
   end
 
-  defp run_process_machine(%{machine: %State{status: status}} = adapter)
-       when status in [:halted, :errored] do
+  defp run_process_machine(%{machine: %State{status: status}} = adapter) when status in [:halted, :errored] do
     notify_terminal(adapter)
   end
 
@@ -393,28 +392,24 @@ defmodule AdventOfCode.Year2019.Intcode do
         |> run_process_machine()
 
       {:ok, :halt, halted_machine} ->
-        %{adapter | machine: halted_machine}
-        |> notify_terminal()
+        notify_terminal(%{adapter | machine: halted_machine})
 
       {:error, reason, errored_machine} ->
         log_machine_error(:process, reason, errored_machine)
 
-        %{adapter | machine: errored_machine}
-        |> notify_terminal()
+        notify_terminal(%{adapter | machine: errored_machine})
     end
   end
 
   defp provide_process_input(adapter, value) do
     case Machine.provide_input(adapter.machine, value) do
       {:ok, next_machine} ->
-        %{adapter | machine: next_machine}
-        |> run_process_machine()
+        run_process_machine(%{adapter | machine: next_machine})
 
       {:error, reason, errored_machine} ->
         log_machine_error(:process_input, reason, errored_machine)
 
-        %{adapter | machine: errored_machine}
-        |> notify_terminal()
+        notify_terminal(%{adapter | machine: errored_machine})
     end
   end
 
@@ -426,8 +421,7 @@ defmodule AdventOfCode.Year2019.Intcode do
       reason: inspect(reason)
     )
 
-    %{adapter | machine: Machine.fail(adapter.machine, reason)}
-    |> notify_terminal()
+    notify_terminal(%{adapter | machine: Machine.fail(adapter.machine, reason)})
   end
 
   defp fan_out_output(adapter, value) do

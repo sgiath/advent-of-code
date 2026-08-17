@@ -23,7 +23,7 @@ defmodule AdventOfCode.Year2020.Day03 do
 
   @impl AdventOfCode
   def part1(input) do
-    [_ | input] = input |> String.split(["\n"], trim: true)
+    [_ | input] = String.split(input, ["\n"], trim: true)
 
     find_slope(input, 3)
   end

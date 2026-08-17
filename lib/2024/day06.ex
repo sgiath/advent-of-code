@@ -85,7 +85,8 @@ defmodule AdventOfCode.Year2024.Day06 do
   def part1(input) do
     {_obstacles, organized, guard, width, height} = parse(input)
 
-    walk_collecting(organized, guard, width, height, MapSet.new())
+    organized
+    |> walk_collecting(guard, width, height, MapSet.new())
     |> MapSet.size()
   end
 

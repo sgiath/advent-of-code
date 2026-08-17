@@ -33,11 +33,10 @@ defmodule AdventOfCode.Year2023.Day02 do
     parsed =
       set
       |> String.split(", ", trim: true)
-      |> Enum.map(fn color ->
+      |> Map.new(fn color ->
         [val, col] = String.split(color, " ", trim: true)
         {col, String.to_integer(val)}
       end)
-      |> Enum.into(%{})
 
     {Map.get(parsed, "red", 0), Map.get(parsed, "green", 0), Map.get(parsed, "blue", 0)}
   end

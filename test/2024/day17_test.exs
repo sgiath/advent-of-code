@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2024.Day17.Test do
 
   alias AdventOfCode.Year2024.Day17
 
-  doctest AdventOfCode.Year2024.Day17
+  doctest Day17
 
   test "part 1" do
     input1 =

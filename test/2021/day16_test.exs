@@ -3,7 +3,7 @@ defmodule AdventOfCode.Year2021.Day16.Test do
 
   alias AdventOfCode.Year2021.Day16
 
-  doctest AdventOfCode.Year2021.Day16
+  doctest Day16
 
   test "part 1" do
     assert Day16.part1("D2FE28") == 6
