@@ -17,6 +17,8 @@ defmodule Mix.Tasks.AdventOfCode.Bench do
 
   @impl Mix.Task
   def run(args) do
+    Application.ensure_all_started(:advent_of_code)
+
     {year, day, module} = parse_args(args)
 
     case Code.ensure_compiled(module) do
