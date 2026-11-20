@@ -1,9 +1,6 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 let
   beamPackages = pkgs.beamMinimal29Packages;
-  expert = inputs.expert.packages.${pkgs.stdenv.system}.default.override {
-    inherit beamPackages;
-  };
 in
 {
   packages = with pkgs; [ git ];
@@ -14,10 +11,7 @@ in
     elixir = {
       enable = true;
       package = beamPackages.elixir_1_20;
-      lsp = {
-        enable = true;
-        package = expert;
-      };
+      lsp.enable = false;
     };
   };
 
