@@ -3,6 +3,9 @@ let
   beamPackages = pkgs.beamMinimal29Packages;
 in
 {
+  # EXLA 1.1 / XLA 0.11 headers (tsl/concurrency/future.h) do not compile with GCC 16; XLA is built
+  # with Clang upstream. Revert to the default GCC stdenv once `mix deps.compile exla` passes on it.
+  stdenv = pkgs.clangStdenv;
   packages = with pkgs; [ git ];
 
   languages = {
@@ -17,7 +20,6 @@ in
 
   dotenv.disableHint = true;
   env = {
-    MIX_OS_DEPS_COMPILE_PARTITION_COUNT = "16";
     ERL_AFLAGS = "+pc unicode -kernel shell_history enabled";
     ELIXIR_ERL_OPTIONS = "+sssdio 128";
   };

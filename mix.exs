@@ -24,13 +24,13 @@ defmodule AdventOfCode.MixProject do
       {:flow, "~> 1.2"},
       {:typed_struct, "~> 0.3"},
       {:telemetry, "~> 1.4"},
-      {:libgraph, "~> 0.16"},
+      {:libgraph, "~> 0.17"},
       {:statistics, "~> 0.6"},
       {:nimble_parsec, "~> 1.4"},
 
       # fast math
-      {:nx, "~> 0.13"},
-      {:exla, "~> 0.13"},
+      {:nx, "~> 1.1"},
+      {:exla, "~> 1.1"},
 
       # download inputs
       {:req, "~> 0.7"},
