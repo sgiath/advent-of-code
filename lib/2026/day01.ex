@@ -35,9 +35,13 @@ defmodule AdventOfCode.Year2026.Day01 do
     """
   end
 
+  # Equivalent to `String.split(input, "\n", trim: true)`, which compiles to `:binary.split/3` with
+  # `[:global, :trim_all]`. Lynx 0.2.0 only publishes proof lemmas for `[:global]`, and the parse
+  # law in test/2026/day01_laws_test.exs relies on them. Switch back once Lynx covers `:trim_all`.
   def parse(input) do
     input
-    |> String.split(["\n"], trim: true)
+    |> String.split("\n")
+    |> Enum.reject(&(&1 == ""))
     |> Enum.map(&String.to_integer/1)
   end
 

@@ -6,7 +6,11 @@ in
   # EXLA 1.1 / XLA 0.11 headers (tsl/concurrency/future.h) do not compile with GCC 16; XLA is built
   # with Clang upstream. Revert to the default GCC stdenv once `mix deps.compile exla` passes on it.
   stdenv = pkgs.clangStdenv;
-  packages = with pkgs; [ git ];
+  packages = with pkgs; [
+    git
+    # Lynx (Lean proofs in tests) builds with the toolchain pinned in `lean-toolchain`
+    elan
+  ];
 
   languages = {
     nix.enable = true;

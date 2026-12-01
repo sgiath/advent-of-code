@@ -37,6 +37,7 @@ defmodule AdventOfCode.MixProject do
 
       # benchmarking and testing
       {:benchee, "~> 1.5", only: [:dev, :test]},
+      {:lynx, "~> 0.2", only: [:dev, :test]},
       {:styler, "~> 1.12", only: [:dev, :test], runtime: false},
       {:mix_test_watch, "~> 1.4", only: :dev, runtime: false}
     ]
