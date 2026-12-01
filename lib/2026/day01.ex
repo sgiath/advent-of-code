@@ -53,10 +53,8 @@ defmodule AdventOfCode.Year2026.Day01 do
   def part1(input) do
     input
     |> parse()
-    |> Enum.frequencies()
-    |> Enum.sort_by(fn {_val, freq} -> freq end, :desc)
-    |> Enum.take(3)
-    |> Enum.product_by(fn {val, _freq} -> val end)
+    |> select(3, :desc)
+    |> Enum.product()
   end
 
   # =============================================================================================
@@ -67,9 +65,21 @@ defmodule AdventOfCode.Year2026.Day01 do
   def part2(input) do
     input
     |> parse()
+    |> select(3, :asc)
+    |> Enum.product()
+  end
+
+  # =============================================================================================
+  # utils
+  # =============================================================================================
+
+  # The `count` distinct numbers that occur most (`:desc`) or least (`:asc`) often. Ties between
+  # equally frequent numbers are broken arbitrarily.
+  def select(numbers, count, order) do
+    numbers
     |> Enum.frequencies()
-    |> Enum.sort_by(fn {_val, freq} -> freq end, :asc)
-    |> Enum.take(3)
-    |> Enum.product_by(fn {val, _freq} -> val end)
+    |> Enum.sort_by(fn {_number, frequency} -> frequency end, order)
+    |> Enum.take(count)
+    |> Enum.map(fn {number, _frequency} -> number end)
   end
 end
