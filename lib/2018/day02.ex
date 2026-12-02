@@ -2,7 +2,11 @@ defmodule AdventOfCode.Year2018.Day02 do
   @moduledoc """
   https://adventofcode.com/2018/day/2
   """
-  use AdventOfCode, year: 2018, day: 2
+  use AdventOfCode, year: 2018, day: 02
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -16,6 +20,10 @@ defmodule AdventOfCode.Year2018.Day02 do
     ababab
     """
   end
+
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
@@ -51,6 +59,10 @@ defmodule AdventOfCode.Year2018.Day02 do
   def pt_counts({_char, 2}, {_pairs, tripples}), do: {1, tripples}
   def pt_counts({_char, 3}, {pairs, _tripples}), do: {pairs, 1}
   def pt_counts(_counts, accumulator), do: accumulator
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @impl AdventOfCode
   def part2(input) do

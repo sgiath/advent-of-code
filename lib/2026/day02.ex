@@ -8,7 +8,7 @@ defmodule AdventOfCode.Year2026.Day02 do
   import Nx.Defn
 
   # =============================================================================================
-  # Input
+  # input
   # =============================================================================================
 
   @distances [
@@ -52,7 +52,7 @@ defmodule AdventOfCode.Year2026.Day02 do
   end
 
   # =============================================================================================
-  # Part 1
+  # part 1
   # =============================================================================================
 
   @impl AdventOfCode
@@ -63,7 +63,7 @@ defmodule AdventOfCode.Year2026.Day02 do
   end
 
   # =============================================================================================
-  # Part 2
+  # part 2
   # =============================================================================================
 
   @impl AdventOfCode
@@ -75,7 +75,7 @@ defmodule AdventOfCode.Year2026.Day02 do
   end
 
   # =============================================================================================
-  # Utils
+  # utils
   # =============================================================================================
 
   @doc ~S"""
@@ -137,7 +137,7 @@ defmodule AdventOfCode.Year2026.Day02 do
   @colors [:red, :orange, :yellow, :green, :blue, :violet]
   @index @colors |> Enum.with_index() |> Map.new()
 
-  # Part 2 without walking the rearranged program.
+  # part 2 without walking the rearranged program.
   #
   # *6n − 6 + f*, where f is how many steps forward from red the nearest non-red color in the input
   # sits (orange = 1, violet = 5)

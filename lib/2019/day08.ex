@@ -2,7 +2,11 @@ defmodule AdventOfCode.Year2019.Day08 do
   @moduledoc """
   https://adventofcode.com/2019/day/8
   """
-  use AdventOfCode, year: 2019, day: 8
+  use AdventOfCode, year: 2019, day: 08
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input, do: raise("no test data")
@@ -14,6 +18,10 @@ defmodule AdventOfCode.Year2019.Day08 do
     |> Enum.chunk_every(25 * 6)
   end
 
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
+
   @impl AdventOfCode
   def part1(input) do
     layer =
@@ -23,6 +31,10 @@ defmodule AdventOfCode.Year2019.Day08 do
 
     Enum.count(layer, &(&1 == ?1)) * Enum.count(layer, &(&1 == ?2))
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @impl AdventOfCode
   def part2(input) do

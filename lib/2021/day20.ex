@@ -10,7 +10,7 @@ defmodule AdventOfCode.Year2021.Day20 do
   import Bitwise
 
   # =============================================================================================
-  # Input
+  # input
   # =============================================================================================
 
   @impl AdventOfCode
@@ -64,7 +64,7 @@ defmodule AdventOfCode.Year2021.Day20 do
   end
 
   # =============================================================================================
-  # Part 1
+  # part 1
   # =============================================================================================
 
   @impl AdventOfCode
@@ -79,7 +79,7 @@ defmodule AdventOfCode.Year2021.Day20 do
   end
 
   # =============================================================================================
-  # Part 2
+  # part 2
   # =============================================================================================
 
   @impl AdventOfCode
@@ -106,7 +106,7 @@ defmodule AdventOfCode.Year2021.Day20 do
   end
 
   # =============================================================================================
-  # Utils
+  # utils
   # =============================================================================================
 
   @doc """
@@ -118,7 +118,7 @@ defmodule AdventOfCode.Year2021.Day20 do
     new_w = w + 2
 
     # Build new grid - iterate over output coordinates
-    # Input grid[r][c] corresponds to output coordinates (r, c)
+    # input grid[r][c] corresponds to output coordinates (r, c)
     # We need to read from grid[r-1..r+1][c-1..c+1] for each output pixel
     # Source coordinates in old grid
     for_result =

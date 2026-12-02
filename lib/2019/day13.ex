@@ -12,7 +12,7 @@ defmodule AdventOfCode.Year2019.Day13 do
   @ball 4
 
   # =============================================================================================
-  # Input
+  # input
   # =============================================================================================
 
   @impl AdventOfCode
@@ -23,13 +23,13 @@ defmodule AdventOfCode.Year2019.Day13 do
   end
 
   # =============================================================================================
-  # Part 1
+  # part 1
   # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
     # The cabinet draws the whole screen as x/y/tile triples before halting.
-    # Part 1 only needs the final count of block tiles.
+    # part 1 only needs the final count of block tiles.
     input
     |> Parser.intcode()
     |> Intcode.run_collecting()
@@ -37,7 +37,7 @@ defmodule AdventOfCode.Year2019.Day13 do
   end
 
   # =============================================================================================
-  # Part 2
+  # part 2
   # =============================================================================================
 
   @impl AdventOfCode
@@ -53,7 +53,7 @@ defmodule AdventOfCode.Year2019.Day13 do
   end
 
   # =============================================================================================
-  # Utils
+  # utils
   # =============================================================================================
 
   defp count_tiles(outputs, tile_id) do

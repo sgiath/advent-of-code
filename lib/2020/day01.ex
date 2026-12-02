@@ -2,9 +2,13 @@ defmodule AdventOfCode.Year2020.Day01 do
   @moduledoc """
   https://adventofcode.com/2020/day/1
   """
-  use AdventOfCode, year: 2020, day: 1
+  use AdventOfCode, year: 2020, day: 01
 
   alias AdventOfCode.Parser
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -17,6 +21,10 @@ defmodule AdventOfCode.Year2020.Day01 do
     1456
     """
   end
+
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
@@ -42,6 +50,10 @@ defmodule AdventOfCode.Year2020.Day01 do
     end
   end
 
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
+
   @impl AdventOfCode
   def part2(input) do
     [f, s | _] =
@@ -57,6 +69,10 @@ defmodule AdventOfCode.Year2020.Day01 do
 
     find_sum_three(filtered, third, reversed)
   end
+
+  # =============================================================================================
+  # utils
+  # =============================================================================================
 
   def find_sum_three([_, f | first], [s | _], [s | _]), do: find_sum_three([f | first], first, Enum.reverse(first))
 

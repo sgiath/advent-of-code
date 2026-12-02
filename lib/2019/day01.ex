@@ -2,9 +2,13 @@ defmodule AdventOfCode.Year2019.Day01 do
   @moduledoc """
   https://adventofcode.com/2019/day/1
   """
-  use AdventOfCode, year: 2019, day: 1
+  use AdventOfCode, year: 2019, day: 01
 
   alias AdventOfCode.Parser
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -16,6 +20,10 @@ defmodule AdventOfCode.Year2019.Day01 do
     """
   end
 
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
+
   @impl AdventOfCode
   def part1(input) do
     input
@@ -24,6 +32,10 @@ defmodule AdventOfCode.Year2019.Day01 do
     |> Enum.sum()
   end
 
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
+
   @impl AdventOfCode
   def part2(input) do
     input
@@ -31,6 +43,10 @@ defmodule AdventOfCode.Year2019.Day01 do
     |> Enum.map(&calculate_all_fuel/1)
     |> Enum.sum()
   end
+
+  # =============================================================================================
+  # utils
+  # =============================================================================================
 
   @doc """
   Function that takes mass and calculates required fuel

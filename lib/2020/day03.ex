@@ -2,7 +2,11 @@ defmodule AdventOfCode.Year2020.Day03 do
   @moduledoc """
   https://adventofcode.com/2020/day/3
   """
-  use AdventOfCode, year: 2020, day: 3
+  use AdventOfCode, year: 2020, day: 03
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -20,6 +24,10 @@ defmodule AdventOfCode.Year2020.Day03 do
     .#..#...#.#
     """
   end
+
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
@@ -42,6 +50,10 @@ defmodule AdventOfCode.Year2020.Day03 do
   def calc(input, pos) do
     if String.at(input, rem(pos, String.length(input))) == "#", do: 1, else: 0
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @impl AdventOfCode
   def part2(input) do

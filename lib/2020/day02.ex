@@ -2,9 +2,13 @@ defmodule AdventOfCode.Year2020.Day02 do
   @moduledoc """
   https://adventofcode.com/2020/day/2
   """
-  use AdventOfCode, year: 2020, day: 2
+  use AdventOfCode, year: 2020, day: 02
 
   alias AdventOfCode.Parser
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -24,6 +28,10 @@ defmodule AdventOfCode.Year2020.Day02 do
     |> Map.update!("max", &String.to_integer/1)
   end
 
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
+
   @impl AdventOfCode
   def part1(input) do
     input
@@ -41,6 +49,10 @@ defmodule AdventOfCode.Year2020.Day02 do
 
     min <= count and count <= max
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @impl AdventOfCode
   def part2(input) do

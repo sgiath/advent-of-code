@@ -2,10 +2,14 @@ defmodule AdventOfCode.Year2019.Day02 do
   @moduledoc """
   https://adventofcode.com/2019/day/2
   """
-  use AdventOfCode, year: 2019, day: 2
+  use AdventOfCode, year: 2019, day: 02
 
   alias AdventOfCode.Parser
   alias AdventOfCode.Year2019.Intcode
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -14,12 +18,20 @@ defmodule AdventOfCode.Year2019.Day02 do
     """
   end
 
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
+
   @impl AdventOfCode
   def part1(input) do
     input
     |> Parser.intcode()
     |> run_program(12, 2)
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @doc """
   Find the input noun and verb that cause the program to produce the output 19690720. What is
@@ -31,6 +43,10 @@ defmodule AdventOfCode.Year2019.Day02 do
     |> Parser.intcode()
     |> find_combination()
   end
+
+  # =============================================================================================
+  # utils
+  # =============================================================================================
 
   @doc """
   Run program with two arguments using the functional API

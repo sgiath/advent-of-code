@@ -2,10 +2,14 @@ defmodule AdventOfCode.Year2019.Day09 do
   @moduledoc """
   https://adventofcode.com/2019/day/9
   """
-  use AdventOfCode, year: 2019, day: 9
+  use AdventOfCode, year: 2019, day: 09
 
   alias AdventOfCode.Parser
   alias AdventOfCode.Year2019.Intcode
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -13,6 +17,10 @@ defmodule AdventOfCode.Year2019.Day09 do
     109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99
     """
   end
+
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
@@ -29,6 +37,10 @@ defmodule AdventOfCode.Year2019.Day09 do
       List.first(output)
     end
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @impl AdventOfCode
   def part2(input) do

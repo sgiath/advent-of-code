@@ -2,10 +2,14 @@ defmodule AdventOfCode.Year2019.Day07 do
   @moduledoc """
   https://adventofcode.com/2019/day/7
   """
-  use AdventOfCode, year: 2019, day: 7
+  use AdventOfCode, year: 2019, day: 07
 
   alias AdventOfCode.Parser
   alias AdventOfCode.Year2019.Intcode
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -13,6 +17,10 @@ defmodule AdventOfCode.Year2019.Day07 do
     3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0
     """
   end
+
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
@@ -24,6 +32,10 @@ defmodule AdventOfCode.Year2019.Day07 do
     |> Enum.map(&run_amplifier_chain(memory, &1))
     |> Enum.max()
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @doc """
   Part 2 uses feedback loop mode where amplifiers run concurrently
@@ -39,13 +51,17 @@ defmodule AdventOfCode.Year2019.Day07 do
     |> Enum.max()
   end
 
+  # =============================================================================================
+  # utils
+  # =============================================================================================
+
   defp permutations([]), do: [[]]
 
   defp permutations(list) do
     for(elem <- list, rest <- permutations(list -- [elem]), do: [elem | rest])
   end
 
-  # Part 1: Simple chain using functional API - each amplifier runs to completion
+  # part 1: Simple chain using functional API - each amplifier runs to completion
   defp run_amplifier_chain(memory, phases) do
     Enum.reduce(phases, 0, fn phase, signal ->
       [output] = Intcode.run_collecting(memory, inputs: [phase, signal])
@@ -53,7 +69,7 @@ defmodule AdventOfCode.Year2019.Day07 do
     end)
   end
 
-  # Part 2: Feedback loop requires process-based I/O for concurrent execution
+  # part 2: Feedback loop requires process-based I/O for concurrent execution
   defp run_feedback_loop(memory, [p1, p2, p3, p4, p5]) do
     pids =
       Enum.map(1..5, fn _ ->

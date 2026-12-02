@@ -1,9 +1,13 @@
 defmodule AdventOfCode.Year2019.Day05 do
   @moduledoc false
-  use AdventOfCode, year: 2019, day: 5
+  use AdventOfCode, year: 2019, day: 05
 
   alias AdventOfCode.Parser
   alias AdventOfCode.Year2019.Intcode
+
+  # =============================================================================================
+  # input
+  # =============================================================================================
 
   @impl AdventOfCode
   def test_input do
@@ -11,6 +15,10 @@ defmodule AdventOfCode.Year2019.Day05 do
     3,21,1008,21,8,20,1005,20,22,107,8,21,20,1006,20,31,1106,0,36,98,0,0,1002,21,125,20,4,20,1105,1,46,104,999,1105,1,46,1101,1000,1,20,4,20,1105,1,46,98,99
     """
   end
+
+  # =============================================================================================
+  # part 1
+  # =============================================================================================
 
   @impl AdventOfCode
   def part1(input) do
@@ -23,6 +31,10 @@ defmodule AdventOfCode.Year2019.Day05 do
 
     if Enum.all?(rest, &(&1 == 0)), do: code, else: raise("tests didn't pass")
   end
+
+  # =============================================================================================
+  # part 2
+  # =============================================================================================
 
   @doc """
   This time, when the TEST diagnostic program runs its input instruction to get the ID of the

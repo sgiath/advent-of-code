@@ -5,7 +5,7 @@ defmodule AdventOfCode.Year2024.Day09 do
   use AdventOfCode, year: 2024, day: 09
 
   # =============================================================================================
-  # Input
+  # input
   # =============================================================================================
 
   @impl AdventOfCode
@@ -23,7 +23,7 @@ defmodule AdventOfCode.Year2024.Day09 do
   end
 
   # =============================================================================================
-  # Part 1 - Optimized with :array and two-pointer approach
+  # part 1 - Optimized with :array and two-pointer approach
   # =============================================================================================
 
   @impl AdventOfCode
@@ -104,7 +104,7 @@ defmodule AdventOfCode.Year2024.Day09 do
   end
 
   # =============================================================================================
-  # Part 2 - Optimized with map-based disk and sorted free space list
+  # part 2 - Optimized with map-based disk and sorted free space list
   # =============================================================================================
 
   @impl AdventOfCode
@@ -187,7 +187,7 @@ defmodule AdventOfCode.Year2024.Day09 do
         # Exact fit - remove space entirely
         Enum.reverse(acc, rest)
       else
-        # Partial use - shrink and shift position
+        # partial use - shrink and shift position
         new_space = {space_pos + file_size, space_size - file_size}
         Enum.reverse(acc, [new_space | rest])
       end
