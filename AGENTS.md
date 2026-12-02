@@ -43,11 +43,15 @@ Use the results to refine algorithms and data structures, not just micro-optimiz
 ## Proofs with Lynx
 
 Some solutions carry [Lynx](https://github.com/josevalim/lynx) laws in their test files (`use Lynx.Case`):
-properties stated in Elixir and proven in Lean. Run `mix help Lynx` for the full guide.
+properties stated in Elixir and proven in Lean. They are excluded from `mix test` by default
+(`test/test_helper.exs`). Run `mix help Lynx` for the full guide.
 
 ```bash
 # only the law groups
 mix test --only laws
+
+# all tests including law groups
+mix test --include laws
 
 # write the translated Lean (and compiled .olean files) to tmp/<test module>/<group>/
 LYNX_DEBUG=olean LYNX_CACHE=0 mix test test/2026/day01_laws_test.exs --only laws

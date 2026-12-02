@@ -9,7 +9,8 @@ These are my Elixir solutions for Advent of Code.
 The toolchain comes from [devenv](https://devenv.sh): run the commands below inside `devenv shell` (or
 with direnv). Outside it you need Elixir and [Elan](https://github.com/leanprover/elan) with `lake` on
 `PATH`, because the [Lynx](https://github.com/josevalim/lynx) dependency builds its Lean library when Mix
-compiles it. Some tests contain Lean proofs; run only those with `mix test --only laws`.
+compiles it. Some tests contain Lean proofs; they are excluded from `mix test` by default and can be run with
+`mix test --only laws` (or `--include laws`).
 
 If you wanna use them for your inputs (do not recommend it, solve it yourself!)
 you can save your session cookie from Advent of Code website in the `config/config.exe` or export
