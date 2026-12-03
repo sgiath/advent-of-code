@@ -258,6 +258,28 @@ defmodule AdventOfCode.Year2026.Day02 do
   # =============================================================================================
   # Benchmarks
   # =============================================================================================
+  #
+  # `mix advent_of_code.bench --year 2026 --day 02` (big = 919 steps, small = 18 steps)
+  #
+  #   part 1       | big (919 steps)          | small (18 steps)
+  #   -------------+--------------------------+-------------------------
+  #   part1_matrix |  97.1 μs (2.40x faster)  |  1.93 μs (26.4x faster)
+  #   part1_nx     | 233.2 μs                 | 50.95 μs
+  #
+  #   part 2       | big (919 steps)          | small (18 steps)
+  #   -------------+--------------------------+-------------------------
+  #   part2_closed |  66.6 μs (fastest)       |  1.75 μs (fastest)
+  #   part2_matrix | 129.9 μs (1.95x slower)  |  2.51 μs (1.43x slower)
+  #   part2_nx     | 312.6 μs (4.70x slower)  | 54.55 μs (31.1x slower)
+  #
+  # - All variants pay the same `parse/1` cost (`String.graphemes/1` + atom map), which is most
+  #   of `part2_closed`'s ~67 μs on `big`.
+  # - `part2_closed` wins Part 2 by skipping `rearrange/1` (`frequencies` + `duplicate` +
+  #   `flatten`) and `distance/1` (`zip` + lookup), reducing the work after parsing to `uniq` +
+  #   `length` and one subtraction.
+  # - `part1_nx` / `part2_nx` trail on both sizes despite EXLA compilation: packing the list into
+  #   a tensor, dispatching into EXLA, materializing two `n×6` one-hot matrices, and reading back
+  #   `Nx.to_number/1` adds a ~50 μs fixed floor that dwarfs walking 18–919 elements in BEAM.
 
   @impl AdventOfCode
   def bench do
