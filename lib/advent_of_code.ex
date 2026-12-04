@@ -24,9 +24,11 @@ defmodule AdventOfCode do
     end
   end
 
+  @type bench_spec :: map() | {map(), map()}
+
   @callback test_input :: String.t() | [String.t()]
   @callback input :: String.t()
   @callback part1(input :: String.t()) :: output :: any()
   @callback part2(input :: String.t()) :: output :: any()
-  @callback bench :: map() | [map()]
+  @callback bench :: bench_spec() | [bench_spec()]
 end

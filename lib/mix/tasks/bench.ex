@@ -24,8 +24,8 @@ defmodule Mix.Tasks.AdventOfCode.Bench do
     case Code.ensure_compiled(module) do
       {:module, _} ->
         case module.bench() do
-          config when is_map(config) -> do_bench(config, module)
-          config when is_list(config) -> Enum.each(config, &do_bench(&1, module))
+          specs when is_list(specs) -> Enum.each(specs, &do_bench(&1, module))
+          spec -> do_bench(spec, module)
         end
 
       {:error, _} ->
@@ -47,9 +47,11 @@ defmodule Mix.Tasks.AdventOfCode.Bench do
     {year, day, String.to_atom("Elixir.AdventOfCode.Year#{year}.Day#{day}")}
   end
 
-  defp do_bench(config, module) do
-    IO.puts("\n#{IO.ANSI.yellow()}Running benchmark...#{IO.ANSI.reset()}")
+  defp do_bench({config, inputs}, _module) when is_map(config) and is_map(inputs) do
+    run_benchee(config, inputs)
+  end
 
+  defp do_bench(config, module) when is_map(config) do
     test_inputs = module.test_input()
 
     inputs =
@@ -61,6 +63,12 @@ defmodule Mix.Tasks.AdventOfCode.Bench do
       else
         %{"small" => test_inputs, "big" => module.input()}
       end
+
+    run_benchee(config, inputs)
+  end
+
+  defp run_benchee(config, inputs) do
+    IO.puts("\n#{IO.ANSI.yellow()}Running benchmark...#{IO.ANSI.reset()}")
 
     Benchee.run(
       config,
