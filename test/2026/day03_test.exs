@@ -169,4 +169,18 @@ defmodule AdventOfCode.Year2026.Day03.Test do
 
     assert Day03.part2_bitmask(Day03.input()) == 1696
   end
+
+  # The animation raises when the squares it draws are not the ones the solution counts.
+  test "visualization" do
+    for {part, input, answer} <- [
+          {1, Day03.test_input(), "1 square"},
+          {2, Day03.test_input(), "5 squares"},
+          {2, Day03.input(), "1696 squares"}
+        ] do
+      frames = input |> Day03.visualize(part: part, columns: 80, rows: 24) |> Enum.to_list()
+
+      assert Enum.all?(frames, &AdventOfCode.Animation.fits?(&1, {80, 24}))
+      assert frames |> List.last() |> AdventOfCode.Animation.text() |> Enum.join("\n") =~ "Answer: #{answer}"
+    end
+  end
 end

@@ -86,19 +86,14 @@ defmodule AdventOfCode.Year2024.Day06 do
     {_obstacles, organized, guard, width, height} = parse(input)
 
     organized
-    |> walk_collecting(guard, width, height, MapSet.new())
+    |> patrol(guard, width, height)
     |> MapSet.size()
   end
 
-  defp walk_collecting({by_row, by_col}, {{x, y}, dir}, width, height, visited) do
-    case find_ray_stop({by_row, by_col}, {x, y}, dir, width, height, nil) do
-      {:out, end_pos} ->
-        add_path(visited, {x, y}, end_pos)
-
-      {:stop, stop_pos} ->
-        visited = add_path(visited, {x, y}, stop_pos)
-        walk_collecting({by_row, by_col}, {stop_pos, turn_right(dir)}, width, height, visited)
-    end
+  # Every cell the guard walks over before she leaves the map
+  defp patrol(organized, guard, width, height) do
+    {rays, :out} = walk(organized, guard, width, height)
+    Enum.reduce(rays, MapSet.new(), fn {from, to, _dir}, visited -> add_path(visited, from, to) end)
   end
 
   defp add_path(visited, {x1, y1}, {x2, y2}) do
@@ -108,6 +103,34 @@ defmodule AdventOfCode.Year2024.Day06 do
 
       y1 == y2 ->
         Enum.reduce(min(x1, x2)..max(x1, x2), visited, &MapSet.put(&2, {&1, y1}))
+    end
+  end
+
+  @doc """
+  The guard's whole walk as the rays the solution casts, with an optional `extra` obstacle.
+
+  Returns `{rays, :out | :loop}`. A ray is `{from, to, direction}`: the guard walks from `from` to
+  `to`, where an obstacle is right ahead or the map ends. The walk is a `:loop` as soon as the
+  guard is about to turn at a cell and in a direction she has turned at before.
+  """
+  def walk(organized, guard, width, height, extra \\ nil) do
+    walk(organized, guard, width, height, extra, MapSet.new(), [])
+  end
+
+  defp walk(organized, {from, dir}, width, height, extra, turns, rays) do
+    case find_ray_stop(organized, from, dir, width, height, extra) do
+      {:out, to} ->
+        {Enum.reverse([{from, to, dir} | rays]), :out}
+
+      {:stop, to} ->
+        turn = {to, turn_right(dir)}
+        rays = [{from, to, dir} | rays]
+
+        if MapSet.member?(turns, turn) do
+          {Enum.reverse(rays), :loop}
+        else
+          walk(organized, turn, width, height, extra, MapSet.put(turns, turn), rays)
+        end
     end
   end
 
@@ -232,14 +255,14 @@ defmodule AdventOfCode.Year2024.Day06 do
     {_obstacles, organized, guard, width, height} = parse(input)
 
     {start_pos, _dir} = guard
-    original_path = walk_collecting(organized, guard, width, height, MapSet.new())
+    original_path = patrol(organized, guard, width, height)
     candidates = MapSet.delete(original_path, start_pos)
 
     # Test each candidate with inline obstacle checking (no structure rebuild)
     candidates
     |> Task.async_stream(
       fn pos ->
-        causes_loop?(organized, guard, width, height, pos, MapSet.new())
+        match?({_rays, :loop}, walk(organized, guard, width, height, pos))
       end,
       ordered: false,
       timeout: :infinity
@@ -247,22 +270,12 @@ defmodule AdventOfCode.Year2024.Day06 do
     |> Enum.count(fn {:ok, result} -> result end)
   end
 
-  # Check for loop with an extra obstacle at extra_pos
-  defp causes_loop?(organized, {{x, y}, dir}, width, height, extra_pos, visited_turns) do
-    case find_ray_stop(organized, {x, y}, dir, width, height, extra_pos) do
-      {:out, _} ->
-        false
+  # =============================================================================================
+  # visualization
+  # =============================================================================================
+  #
+  # `mix advent_of_code.visualize --year 2024 --day 06 --part1 --test`
 
-      {:stop, stop_pos} ->
-        new_dir = turn_right(dir)
-        state = {stop_pos, new_dir}
-
-        if MapSet.member?(visited_turns, state) do
-          true
-        else
-          visited_turns = MapSet.put(visited_turns, state)
-          causes_loop?(organized, {stop_pos, new_dir}, width, height, extra_pos, visited_turns)
-        end
-    end
-  end
+  @impl AdventOfCode
+  defdelegate visualize(input, opts), to: __MODULE__.Visualization, as: :frames
 end

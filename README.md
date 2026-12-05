@@ -71,6 +71,16 @@ your solution with this command:
 mix advent_of_code.profile --year <year> --day <day> --part1 --part2
 ```
 
+A few days can show how their solution works as an animation in the terminal: 2022 day 14
+(falling sand), 2024 day 6 (guard patrol), 2024 day 14 (robots), 2026 day 3 (squares of trees)
+and 2026 day 4 (barcodes). `--view` picks one of the day's views, `--input` animates your own
+input and `--paused` lets you step through it frame by frame;
+`mix help advent_of_code.visualize` lists all options and keys.
+
+```bash
+mix advent_of_code.visualize --year <year> --day <day> --part1 --test
+```
+
 All commands have default values for year and day set to current year (if current month is
 December otherwise it is last year) and day so if you are solving the tasks same day they are
 published you can omit those arguments.

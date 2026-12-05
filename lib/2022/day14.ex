@@ -72,6 +72,7 @@ defmodule AdventOfCode.Year2022.Day14 do
 
     # Path-based simulation: track path as stack, backtrack when sand settles
     final_size = simulate1(rocks, lowest, [{500, 0}])
+
     final_size - rock_count
   end
 
@@ -80,28 +81,9 @@ defmodule AdventOfCode.Year2022.Day14 do
     MapSet.size(world)
   end
 
-  defp simulate1(world, lowest, [{x, y} | rest] = path) do
-    down = {x, y + 1}
-    down_left = {x - 1, y + 1}
-    down_right = {x + 1, y + 1}
-
-    cond do
-      # Try to move down
-      not MapSet.member?(world, down) ->
-        simulate1(world, lowest, [down | path])
-
-      # Try to move down-left
-      not MapSet.member?(world, down_left) ->
-        simulate1(world, lowest, [down_left | path])
-
-      # Try to move down-right
-      not MapSet.member?(world, down_right) ->
-        simulate1(world, lowest, [down_right | path])
-
-      # Sand settles at current position - add to world and backtrack
-      true ->
-        simulate1(MapSet.put(world, {x, y}), lowest, rest)
-    end
+  defp simulate1(world, lowest, path) do
+    {_move, world, path} = step(world, nil, path)
+    simulate1(world, lowest, path)
   end
 
   # =============================================================================================
@@ -115,6 +97,7 @@ defmodule AdventOfCode.Year2022.Day14 do
     floor = lowest + 2
 
     final_size = simulate2(rocks, floor, [{500, 0}])
+
     final_size - rock_count
   end
 
@@ -123,31 +106,43 @@ defmodule AdventOfCode.Year2022.Day14 do
     MapSet.size(world)
   end
 
-  defp simulate2(world, floor, [{x, y} | rest] = path) do
+  defp simulate2(world, floor, path) do
+    {_move, world, path} = step(world, floor, path)
+    simulate2(world, floor, path)
+  end
+
+  # =============================================================================================
+  # utils
+  # =============================================================================================
+
+  @doc """
+  One step of the grain at the head of `path`, the stack of cells it fell through from the source.
+
+  The grain moves down, else down-left, else down-right (`:fall`, its new cell is pushed on the
+  path). When all three are taken, or it stands on the `floor` (`nil` for no floor), it comes to
+  rest: it joins the `world` and is popped off the path. The next grain would fall the same way,
+  so it continues from the cell that is now on top instead of from the source.
+  """
+  def step(world, floor, [{x, y} | rest] = path) do
     down = {x, y + 1}
     down_left = {x - 1, y + 1}
     down_right = {x + 1, y + 1}
 
     cond do
-      # Sand is at floor level - settles immediately
-      y + 1 == floor ->
-        simulate2(MapSet.put(world, {x, y}), floor, rest)
-
-      # Try to move down
-      not MapSet.member?(world, down) ->
-        simulate2(world, floor, [down | path])
-
-      # Try to move down-left
-      not MapSet.member?(world, down_left) ->
-        simulate2(world, floor, [down_left | path])
-
-      # Try to move down-right
-      not MapSet.member?(world, down_right) ->
-        simulate2(world, floor, [down_right | path])
-
-      # Sand settles at current position - add to world and backtrack
-      true ->
-        simulate2(MapSet.put(world, {x, y}), floor, rest)
+      y + 1 == floor -> {:rest, MapSet.put(world, {x, y}), rest}
+      not MapSet.member?(world, down) -> {:fall, world, [down | path]}
+      not MapSet.member?(world, down_left) -> {:fall, world, [down_left | path]}
+      not MapSet.member?(world, down_right) -> {:fall, world, [down_right | path]}
+      true -> {:rest, MapSet.put(world, {x, y}), rest}
     end
   end
+
+  # =============================================================================================
+  # visualization
+  # =============================================================================================
+  #
+  # `mix advent_of_code.visualize --year 2022 --day 14 --part1 --test`
+
+  @impl AdventOfCode
+  defdelegate visualize(input, opts), to: __MODULE__.Visualization, as: :frames
 end

@@ -294,6 +294,17 @@ defmodule AdventOfCode.Year2026.Day04 do
   end
 
   # =============================================================================================
+  # visualization
+  # =============================================================================================
+  #
+  # `mix advent_of_code.visualize --year 2026 --day 04 --part1 --test`
+  #
+  # Animates the residue scan, or the conflicting distances of the FFT solution with `--view fft`.
+
+  @impl AdventOfCode
+  defdelegate visualize(input, opts), to: __MODULE__.Visualization, as: :frames
+
+  # =============================================================================================
   # benchmarks
   # =============================================================================================
   #

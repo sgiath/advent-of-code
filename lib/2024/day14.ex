@@ -56,9 +56,9 @@ defmodule AdventOfCode.Year2024.Day14 do
       {{x, y}, _v} when x > sx and y > sy -> 4
       _otherwise -> 0
     end)
-    |> Enum.reduce(1, fn
-      {0, _robots}, acc -> acc
-      {_quadrant, robots}, acc -> acc * length(robots)
+    |> then(fn quadrants ->
+      # an empty quarter is missing from the groups and has to count as 0
+      Enum.product(for quadrant <- 1..4, do: length(Map.get(quadrants, quadrant, [])))
     end)
   end
 
@@ -129,6 +129,12 @@ defmodule AdventOfCode.Year2024.Day14 do
       immediately
   """
   def is_interesting?(robots) do
+    {var_x, var_y} = variances(robots)
+    var_x < 500 and var_y < 500
+  end
+
+  @doc "The variance of the x and of the y coordinates of the robots, as `{var_x, var_y}`."
+  def variances(robots) do
     # Single-pass variance calculation for both x and y
     # Using: Var(X) = E[X²] - E[X]² = (sum_sq / n) - (sum / n)²
     {sum_x, sum_x_sq, sum_y, sum_y_sq, n} =
@@ -136,10 +142,7 @@ defmodule AdventOfCode.Year2024.Day14 do
         {sx + x, sxsq + x * x, sy + y, sysq + y * y, count + 1}
       end)
 
-    var_x = sum_x_sq / n - sum_x / n * (sum_x / n)
-    var_y = sum_y_sq / n - sum_y / n * (sum_y / n)
-
-    var_x < 500 and var_y < 500
+    {sum_x_sq / n - sum_x / n * (sum_x / n), sum_y_sq / n - sum_y / n * (sum_y / n)}
   end
 
   # =============================================================================================
@@ -159,4 +162,13 @@ defmodule AdventOfCode.Year2024.Day14 do
 
     simulate({{nx, ny}, {vx, vy}}, {sx, sy}, rounds - 1)
   end
+
+  # =============================================================================================
+  # visualization
+  # =============================================================================================
+  #
+  # `mix advent_of_code.visualize --year 2024 --day 14 --part2`
+
+  @impl AdventOfCode
+  defdelegate visualize(input, opts), to: __MODULE__.Visualization, as: :frames
 end

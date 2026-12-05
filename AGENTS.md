@@ -29,6 +29,39 @@ mix test test/2025/day03_test.exs
 mix test
 ```
 
+## Visualizing a solution
+
+A day can implement the optional `visualize/2` callback of `AdventOfCode`: it returns a lazy
+stream of frames that `AdventOfCode.Animation` plays in the terminal. Days that have one: 2022
+day 14, 2024 day 6, 2024 day 14, 2026 day 3 and 2026 day 4. The code lives next to the solution
+in `lib/<year>/dayXX/visualization.ex`.
+
+```bash
+# the example of a part; --view picks another view where a day has several
+mix advent_of_code.visualize --year 2024 --day 06 --part2 --test
+
+# the real input
+mix advent_of_code.visualize --year 2022 --day 14 --part2
+
+# your own input, stepping frame by frame
+mix advent_of_code.visualize --year 2026 --day 04 --part1 --input 'o??v???y' --paused
+```
+
+- Frames show what the solution does, not a second implementation of the puzzle. Where the
+  solution had no step to show, it was changed to expose one (`Day14.step/3` in 2022,
+  `Day06.walk/5` in 2024) and now runs on it itself. Every animation compares what it drew with
+  the answer of the solution and raises when they differ; keep that check in a new one.
+- `AdventOfCode.Animation.Canvas` draws a grid of colored cells and picks the largest of three
+  sizes that fits the terminal; `AdventOfCode.Animation.Text` has the shared text colors.
+- Which frames an input gets must depend on the input alone, never on `:columns` or `:rows`: the
+  player lays the frames out again after a resize and continues from the same frame number. Large
+  inputs get fewer frames (one per ray, batch or found square), decided by a count of the input.
+- Explanation and status lines have to fit 80 columns; reject what cannot be drawn with an
+  `ArgumentError`, which the mix task prints.
+- Without a terminal (piped output, an agent's shell) the task prints every frame one after
+  another, which is enough to read the layout. The keyboard and in-place drawing need a real
+  terminal, for example `tmux` driven with `send-keys` and `capture-pane`.
+
 ## Performance Expectations
 
 Later puzzles (especially Part 2) may require optimized code.

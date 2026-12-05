@@ -105,6 +105,15 @@ defmodule AdventOfCode.Year2026.Day03 do
   defp tree?(grid, stride, row, col), do: :binary.at(grid, row * stride + col) == ?#
 
   # =============================================================================================
+  # visualization
+  # =============================================================================================
+  #
+  # `mix advent_of_code.visualize --year 2026 --day 03 --part2 --test`
+
+  @impl AdventOfCode
+  defdelegate visualize(input, opts), to: __MODULE__.Visualization, as: :frames
+
+  # =============================================================================================
   # bitmask solution
   # =============================================================================================
   #
